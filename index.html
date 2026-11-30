@@ -323,11 +323,11 @@ footer p { margin: 0; }
     <p class="sec-note">Five lines of work. Each asks whether a screening, scoring or answering system can be checked, explained and trusted. Pick one to filter the papers.</p>
     <ul class="tiles">
       <li class="tile"><button type="button" data-topic="aml"><span class="n">3</span><h3>Money laundering and trade screening</h3><p>Risk screening for trade-based money laundering, and who bears the false alarms.</p></button></li>
-      <li class="tile"><button type="button" data-topic="customs"><span class="n">4</span><h3>Customs revenue and audit targeting</h3><p>Choosing what to audit when capacity is scarce and past labels are biased.</p></button></li>
+      <li class="tile"><button type="button" data-topic="customs"><span class="n">5</span><h3>Customs revenue and audit targeting</h3><p>Choosing what to audit when capacity is scarce and past labels are biased.</p></button></li>
       <li class="tile"><button type="button" data-topic="gov"><span class="n">2</span><h3>AI governance</h3><p>Oversight of AI in critical infrastructure, and in states that cannot yet audit a model.</p></button></li>
       <li class="tile"><button type="button" data-topic="rag"><span class="n">4</span><h3>Retrieval and language models</h3><p>Noisy retrieval, hallucination, and legal question answering in Bengali and English.</p></button></li>
       <li class="tile"><button type="button" data-topic="data"><span class="n">2</span><h3>Open data and reproducibility</h3><p>Datasets, code and archives that let others check the work.</p></button></li>
-      <li class="tile all"><button type="button" data-topic="all"><span class="n">15</span><h3>Everything</h3><p>Published and accepted papers, the preprint and the dataset in one list.</p></button></li>
+      <li class="tile all"><button type="button" data-topic="all"><span class="n">16</span><h3>Everything</h3><p>Published and accepted papers, the preprint and the dataset in one list.</p></button></li>
     </ul>
     <p class="sub">Topics</p>
     <ul class="chips" aria-label="Research topics">
@@ -339,7 +339,7 @@ footer p { margin: 0; }
     <p class="kicker">02 · News</p>
     <h2>Recent</h2>
     <ul class="news">
-      <li><time datetime="2026-11">November 2026</time><div>Paper accepted for oral presentation at IEEE ICCIT 2026. Reviewed for the <i>Journal of Economic Criminology</i> (Elsevier) and <i>SAGE Open</i>.</div></li>
+      <li><time datetime="2026-11">November 2026</time><div>One paper accepted for oral presentation at IEEE ICCIT 2026 and a second conditionally accepted. Reviewed for the <i>Journal of Economic Criminology</i> (Elsevier) and <i>SAGE Open</i>.</div></li>
       <li><time datetime="2026-10-19">19 October 2026</time><div>Data article published in <i>Data in Brief</i> (Elsevier), with the dataset and code on Zenodo.</div></li>
       <li><time datetime="2026-10-11">11 October 2026</time><div>Completed the World Customs Organization CLiKC! course “Data Analytics, Beginner”. Reviewed for <i>Applied Economics</i> and the <i>Journal of Shipping and Trade</i>.</div></li>
       <li><time datetime="2026-10-08">8–9 October 2026</time><div>“BanglaGovRAG” presented at MIET 2026, Noakhali Science and Technology University.</div></li>
@@ -434,7 +434,7 @@ footer p { margin: 0; }
     </div>
 
     <div class="group" data-group>
-      <h3>Accepted <span>6 · forthcoming</span></h3>
+      <h3>Accepted <span>6 accepted · 1 conditional</span></h3>
 
       <article class="paper" data-topic="aml">
         <h4>TBML-NoiseBench: A Noise-Stratified Benchmark for Auditable Retrieval-Augmented Reasoning on Trade-Based Money Laundering</h4>
@@ -455,10 +455,10 @@ footer p { margin: 0; }
 
       <article class="paper" data-topic="rag">
         <h4>Order-Invariant Retrieval-Augmented Generation: Certifying and Achieving Robustness to Passage Ordering under Retrieval Noise</h4>
-        <p class="authors">With co-authors from the University of Melbourne</p>
+        <p class="authors">Anmita Das, Shoumya Chowdhury and <b>Sushanta Paul</b></p>
         <p class="venue"><i>24th Australasian Data Science and Machine Learning Conference (AusDM 2026)</i>, Sydney · Springer CCIS · accepted August 2026</p>
         <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li></ul>
-        <p class="sum">Shows how to certify, and then achieve, answers that do not change when the same retrieved passages arrive in a different order.</p>
+        <p class="sum">Formalises order-invariance for retrieval-augmented generation, measures worst-case sensitivity to passage order, and combines evidence in an order-insensitive way that cuts order-induced errors, most sharply when a contradictory passage comes first.</p>
       </article>
 
       <article class="paper" data-topic="customs">
@@ -476,6 +476,15 @@ footer p { margin: 0; }
         <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li><li class="t">Code released</li></ul>
         <p class="sum">RAPID-Bench injects realistic data errors into AI-generated revenue-analytics code to measure the failures that run without crashing but give wrong numbers.</p>
         <p class="plinks"><a href="https://github.com/sushantaresearch/rapidbench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a></p>
+      </article>
+
+      <article class="paper" data-topic="customs">
+        <h4>Beyond Hierarchical Distance: Duty-Weighted Evaluation of Automated HS Code Classification for Customs Revenue Protection</h4>
+        <p class="authors"><b>Sushanta Paul</b>, Shoumya Chowdhury and Anmita Das</p>
+        <p class="venue"><i>29th International Conference on Computer and Information Technology (IEEE ICCIT 2026)</i> · poster presentation · conditionally accepted November 2026</p>
+        <ul class="badges"><li class="q">Conditionally accepted</li><li class="t">Conference</li><li class="t">Data and code released</li></ul>
+        <p class="sum">Scores automated tariff classifiers by the duty revenue their errors put at risk, rather than by how far a wrong code sits from the right one in the HS hierarchy.</p>
+        <p class="plinks"><a href="https://doi.org/10.5281/zenodo.24464392" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>Data and code</a></p>
       </article>
 
       <article class="paper" data-topic="customs">
