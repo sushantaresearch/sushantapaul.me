@@ -722,7 +722,7 @@ footer a:hover { color: var(--accent); }
     </div>
 
     <div class="group" data-group>
-      <h3>Journal articles <span>4 published</span></h3>
+      <h3>Journal articles <span data-count="published">4 published</span></h3>
       <div class="plist">
 
       <article class="paper" data-topic="aml">
@@ -764,7 +764,7 @@ footer a:hover { color: var(--accent); }
     </div>
 
     <div class="group" data-group>
-      <h3>Conference papers <span>3 presented · proceedings forthcoming</span></h3>
+      <h3>Conference papers <span data-count="presented">3 presented · proceedings forthcoming</span></h3>
       <div class="plist">
 
       <article class="paper" data-topic="gov">
@@ -795,7 +795,7 @@ footer a:hover { color: var(--accent); }
     </div>
 
     <div class="group" data-group>
-      <h3>Accepted <span>9 accepted · 1 conditional</span></h3>
+      <h3>Accepted <span data-count="accepted">9 accepted · 1 conditional</span></h3>
       <div class="plist">
 
       <article class="paper" data-topic="gov">
@@ -886,7 +886,7 @@ footer a:hover { color: var(--accent); }
     </div>
 
     <div class="group" data-group>
-      <h3>Preprint <span>1</span></h3>
+      <h3>Preprint <span data-count="n">1</span></h3>
       <div class="plist">
       <article class="paper" data-topic="customs">
         <ul class="badges"><li class="t">Preprint</li><li class="t">Code released</li><li class="t">Simulation study</li></ul>
@@ -900,7 +900,7 @@ footer a:hover { color: var(--accent); }
     </div>
 
     <div class="group" data-group>
-      <h3>Dataset <span>1</span></h3>
+      <h3>Dataset <span data-count="n">1</span></h3>
       <div class="plist">
       <article class="paper" data-topic="data">
         <ul class="badges"><li>Open · CC BY 4.0</li></ul>
@@ -939,7 +939,7 @@ footer a:hover { color: var(--accent); }
     </div>
     <div class="revgrid">
       <div class="panel">
-        <h3>Journals · 6</h3>
+        <h3>Journals · 6 reviews</h3>
         <ul class="revlist">
           <li><span class="j">Journal of Economic Criminology</span><span class="p">Elsevier · Nov 2026</span></li>
           <li><span class="j">SAGE Open</span><span class="p">Sage · Nov 2026</span></li>
@@ -950,7 +950,7 @@ footer a:hover { color: var(--accent); }
         </ul>
       </div>
       <div class="panel">
-        <h3>Conferences · 5</h3>
+        <h3>Conferences · 5 reviews</h3>
         <ul class="revlist">
           <li><span class="j">CICAI 2026</span><span class="p">CAAI International Conference on Artificial Intelligence · 3 papers</span></li>
           <li><span class="j">AusDM 2026</span><span class="p">Australasian Data Science and Machine Learning Conference · 2 papers</span></li>
@@ -1078,11 +1078,27 @@ footer a:hover { color: var(--accent); }
     var shown = 0;
     papers.forEach(function (p) { var on = t === 'all' || p.getAttribute('data-topic') === t; p.hidden = !on; if (on) shown++; });
     groups.forEach(function (g) { g.hidden = !g.querySelector('.paper:not([hidden])'); });
+    recount();
     fbtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-topic') === t ? 'true' : 'false'); });
     st.textContent = t === 'all' ? '' : shown + (shown === 1 ? ' paper' : ' papers');
     groups.forEach(function (g) { g.classList.remove('unfold'); });
     fold(); clamp();
   }
+  function recount() {
+    groups.forEach(function (g) {
+      var c = g.querySelector('h3 [data-count]'); if (!c) return;
+      var vis = [].slice.call(g.querySelectorAll('.paper:not([hidden])')), n = vis.length, k = c.getAttribute('data-count');
+      if (k === 'accepted') {
+        var cond = vis.filter(function (p) { return /^Conditionally/.test(p.querySelector('.badges li').textContent); }).length, parts = [];
+        if (n - cond) parts.push((n - cond) + ' accepted');
+        if (cond) parts.push(cond + ' conditional');
+        c.textContent = parts.join(' · ');
+      } else if (k === 'published') c.textContent = n + ' published';
+      else if (k === 'presented') c.textContent = n + ' presented · proceedings forthcoming';
+      else c.textContent = n;
+    });
+  }
+  recount();
   var phoneQ = matchMedia('(max-width: 640px)'), LIM = 3;
   groups.forEach(function (g) {
     var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'fold-btn'; fb.hidden = true;
