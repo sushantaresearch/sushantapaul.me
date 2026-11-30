@@ -489,6 +489,19 @@ footer a:hover { color: var(--accent); }
   .events li { grid-template-columns: auto 1fr; align-items: center; }
   .profiles { grid-template-columns: minmax(0, 1fr); }
 }
+@media (pointer: coarse) {
+  /* touch screens of any size (tablets, phones held sideways): finger-sized targets */
+  .mark { min-height: 44px; }
+  .theme, .menu-btn { width: 44px; height: 44px; }
+  nav.main a { min-height: 44px; display: inline-flex; align-items: center; }
+  .ids a { min-height: 42px; padding-inline: 14px; }
+  .filterbar button { min-height: 42px; }
+  .plinks a, .plinks button { min-height: 42px; padding-inline: 14px; }
+  .card .go { min-height: 44px; }
+  .card .fine a, footer a { display: inline-block; padding: 10px 2px; margin: -10px 0; }
+  .idlbl, .cal b { font-size: 12px; }
+  .totop { width: 48px; height: 48px; }
+}
 @media (hover: none) {
   .tile button:hover, .cards li:hover, .profiles a:hover, .btn:hover { transform: none; }
   .tile button:hover { box-shadow: none; }
