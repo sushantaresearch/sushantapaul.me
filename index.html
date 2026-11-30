@@ -322,12 +322,12 @@ footer p { margin: 0; }
     <h2>What I work on</h2>
     <p class="sec-note">Five lines of work. Each asks whether a screening, scoring or answering system can be checked, explained and trusted. Pick one to filter the papers.</p>
     <ul class="tiles">
-      <li class="tile"><button type="button" data-topic="aml"><span class="n">2</span><h3>Money laundering and trade screening</h3><p>Risk screening for trade-based money laundering, and who bears the false alarms.</p></button></li>
-      <li class="tile"><button type="button" data-topic="customs"><span class="n">1</span><h3>Customs revenue and audit targeting</h3><p>Choosing what to audit when capacity is scarce and past labels are biased.</p></button></li>
+      <li class="tile"><button type="button" data-topic="aml"><span class="n">3</span><h3>Money laundering and trade screening</h3><p>Risk screening for trade-based money laundering, and who bears the false alarms.</p></button></li>
+      <li class="tile"><button type="button" data-topic="customs"><span class="n">4</span><h3>Customs revenue and audit targeting</h3><p>Choosing what to audit when capacity is scarce and past labels are biased.</p></button></li>
       <li class="tile"><button type="button" data-topic="gov"><span class="n">2</span><h3>AI governance</h3><p>Oversight of AI in critical infrastructure, and in states that cannot yet audit a model.</p></button></li>
-      <li class="tile"><button type="button" data-topic="rag"><span class="n">2</span><h3>Retrieval and language models</h3><p>Noisy retrieval, hallucination, and legal question answering in Bengali and English.</p></button></li>
+      <li class="tile"><button type="button" data-topic="rag"><span class="n">4</span><h3>Retrieval and language models</h3><p>Noisy retrieval, hallucination, and legal question answering in Bengali and English.</p></button></li>
       <li class="tile"><button type="button" data-topic="data"><span class="n">2</span><h3>Open data and reproducibility</h3><p>Datasets, code and archives that let others check the work.</p></button></li>
-      <li class="tile all"><button type="button" data-topic="all"><span class="n">9</span><h3>Everything</h3><p>All journal articles, conference papers, preprints and datasets in one list.</p></button></li>
+      <li class="tile all"><button type="button" data-topic="all"><span class="n">15</span><h3>Everything</h3><p>Published and accepted papers, the preprint and the dataset in one list.</p></button></li>
     </ul>
     <p class="sub">Topics</p>
     <ul class="chips" aria-label="Research topics">
@@ -339,11 +339,13 @@ footer p { margin: 0; }
     <p class="kicker">02 · News</p>
     <h2>Recent</h2>
     <ul class="news">
-      <li><time datetime="2026-11">November 2026</time><div>Reviewed for the <i>Journal of Economic Criminology</i> (Elsevier) and <i>SAGE Open</i>. Reviewer certificates from Elsevier, Emerald, Sage and Springer Nature.</div></li>
+      <li><time datetime="2026-11">November 2026</time><div>Paper accepted for oral presentation at IEEE ICCIT 2026. Reviewed for the <i>Journal of Economic Criminology</i> (Elsevier) and <i>SAGE Open</i>.</div></li>
       <li><time datetime="2026-10-19">19 October 2026</time><div>Data article published in <i>Data in Brief</i> (Elsevier), with the dataset and code on Zenodo.</div></li>
       <li><time datetime="2026-10-11">11 October 2026</time><div>Completed the World Customs Organization CLiKC! course “Data Analytics, Beginner”. Reviewed for <i>Applied Economics</i> and the <i>Journal of Shipping and Trade</i>.</div></li>
       <li><time datetime="2026-10-08">8–9 October 2026</time><div>“BanglaGovRAG” presented at MIET 2026, Noakhali Science and Technology University.</div></li>
+      <li><time datetime="2026-10-02">2 October 2026</time><div>Two papers accepted to the ACML 2026 Journal Track, for the journal <i>Machine Learning</i> (Springer).</div></li>
       <li><time datetime="2026-09">2–5 September 2026</time><div>Two co-authored papers presented at IEEE IRAI 2026 in Melbourne, with colleagues from the University of Melbourne.</div></li>
+      <li><time datetime="2026-08-24">24 August 2026</time><div>Two papers accepted at AusDM 2026, the Australasian Data Science and Machine Learning Conference (Springer CCIS).</div></li>
       <li><time datetime="2026-08">18–21 August 2026</time><div>Three journal articles in four days: <i>IEEE Access</i> (18 Aug), <i>Journal of Economic Criminology</i> (19 Aug) and <i>Digital Policy, Regulation and Governance</i> (21 Aug).</div></li>
     </ul>
   </section>
@@ -351,7 +353,7 @@ footer p { margin: 0; }
   <section id="papers">
     <p class="kicker">03 · Publications</p>
     <h2>Papers</h2>
-    <p class="sec-note">Everything here is on my ORCID record or LinkedIn profile. Journal articles, the preprint and the dataset were checked against their DOI records on 30 November 2026. All journal articles are open access.</p>
+    <p class="sec-note">Published work is on my ORCID record and was checked against its DOI records on 30 November 2026. Accepted papers are listed from their acceptance letters and will link here once they are out. All journal articles are open access.</p>
     <div class="filterbar" role="group" aria-label="Filter papers by topic">
       <button type="button" data-topic="all" aria-pressed="true">All</button>
       <button type="button" data-topic="aml" aria-pressed="false">Money laundering</button>
@@ -432,6 +434,61 @@ footer p { margin: 0; }
     </div>
 
     <div class="group" data-group>
+      <h3>Accepted <span>6 · forthcoming</span></h3>
+
+      <article class="paper" data-topic="aml">
+        <h4>TBML-NoiseBench: A Noise-Stratified Benchmark for Auditable Retrieval-Augmented Reasoning on Trade-Based Money Laundering</h4>
+        <p class="authors"><b>Sushanta Paul</b>, Anmita Das and Shoumya Chowdhury</p>
+        <p class="venue"><i>Machine Learning</i> (Springer), via the ACML 2026 Journal Track · accepted October 2026</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Journal</li><li class="t">Code and data released</li></ul>
+        <p class="sum">A benchmark of 150 enforcement-anchored gold triads and a 2,250-episode noise grid, with a protocol for checking whether retrieval-augmented reasoning about trade-based money laundering can be audited claim by claim.</p>
+        <p class="plinks"><a href="https://github.com/sushantaresearch/tbml-noisebench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a><a href="https://doi.org/10.5281/zenodo.20783159" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>Archive</a></p>
+      </article>
+
+      <article class="paper" data-topic="rag">
+        <h4>Knowing When Not to Answer: Noise-Conditional Hallucination Risk Estimation and Shift-Robust Selective Generation for Retrieval-Augmented Language Models</h4>
+        <p class="authors">Anmita Das, Shoumya Chowdhury and <b>Sushanta Paul</b></p>
+        <p class="venue"><i>Machine Learning</i> (Springer), via the ACML 2026 Journal Track · accepted October 2026</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Journal</li></ul>
+        <p class="sum">Estimates the risk of a hallucinated answer from the kind of retrieval noise in play, and lets a retrieval-augmented model decline to answer when that risk cannot be certified low.</p>
+      </article>
+
+      <article class="paper" data-topic="rag">
+        <h4>Order-Invariant Retrieval-Augmented Generation: Certifying and Achieving Robustness to Passage Ordering under Retrieval Noise</h4>
+        <p class="authors">With co-authors from the University of Melbourne</p>
+        <p class="venue"><i>24th Australasian Data Science and Machine Learning Conference (AusDM 2026)</i>, Sydney · Springer CCIS · accepted August 2026</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li></ul>
+        <p class="sum">Shows how to certify, and then achieve, answers that do not change when the same retrieved passages arrive in a different order.</p>
+      </article>
+
+      <article class="paper" data-topic="customs">
+        <h4>Learning from Public Import Refusals: A Temporal Benchmark for AI-Assisted Import Risk Triage under Confidentiality Constraints</h4>
+        <p class="authors"><b>Sushanta Paul</b>, with Anmita Das and Shoumya Chowdhury</p>
+        <p class="venue"><i>24th Australasian Data Science and Machine Learning Conference (AusDM 2026)</i>, Sydney · Springer CCIS · accepted August 2026</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li></ul>
+        <p class="sum">Builds a time-ordered benchmark from public import-refusal records, so import risk triage models can be tested when real customs declarations are confidential.</p>
+      </article>
+
+      <article class="paper" data-topic="customs">
+        <h4>Silent Data-Quality Failures in AI-Generated Revenue-Analytics Pipelines: An Error-Injection Benchmark</h4>
+        <p class="authors"><b>Sushanta Paul</b>, Shoumya Chowdhury and Anmita Das</p>
+        <p class="venue"><i>29th International Conference on Computer and Information Technology (IEEE ICCIT 2026)</i> · oral presentation · accepted November 2026</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li><li class="t">Code released</li></ul>
+        <p class="sum">RAPID-Bench injects realistic data errors into AI-generated revenue-analytics code to measure the failures that run without crashing but give wrong numbers.</p>
+        <p class="plinks"><a href="https://github.com/sushantaresearch/rapidbench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a></p>
+      </article>
+
+      <article class="paper" data-topic="customs">
+        <h4>Recall Is Not Protection: Cost-Weighted Evaluation of Data-Quality Validators for Customs Revenue Pipelines</h4>
+        <p class="authors">Shoumya Chowdhury, Anmita Das and <b>Sushanta Paul</b></p>
+        <p class="venue"><i>CompAuto 2026</i> · accepted for presentation, 3–5 December 2026</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li><li class="t">Code released</li></ul>
+        <p class="sum">Scores data-quality validators by the revenue their misses cost, not by how many errors they catch.</p>
+        <p class="plinks"><a href="https://github.com/sushantaresearch/recall-is-not-protection" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a></p>
+      </article>
+    </div>
+
+    <div class="group" data-group>
       <h3>Preprints <span>1</span></h3>
       <article class="paper" data-topic="customs">
         <h4><a href="https://doi.org/10.2139/ssrn.7102071" target="_blank" rel="noopener">Protecting Customs Revenue with Scarce Audit Capacity: Selection-Robust Targeting of Post-Clearance Undervaluation under Label Bias</a></h4>
@@ -463,10 +520,10 @@ footer p { margin: 0; }
     <ul class="cards">
       <li><h3><a href="https://github.com/sushantaresearch/aml-burden-audit" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>aml-burden-audit</a></h3><p>Code and result artifacts for “Who the Screen Flags” (IEEE Access).</p><p class="lang"><span>Python</span>MIT licence</p></li>
       <li><h3><a href="https://github.com/sushantaresearch/postclearance-selection-robust" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>postclearance-selection-robust</a></h3><p>Reproducibility package for “Protecting Customs Revenue with Scarce Audit Capacity”.</p><p class="lang"><span>Python</span></p></li>
-      <li><h3><a href="https://github.com/sushantaresearch/tbml-noisebench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>tbml-noisebench</a></h3><p>TBML-NoiseBench: enforcement-anchored gold triads, a dosage-graded episode grid and evaluation code. With Anmita Das and Shoumya Chowdhury.</p><p class="lang"><span>Python</span>Archived on Zenodo</p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/tbml-noisebench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>tbml-noisebench</a></h3><p>Code and data for TBML-NoiseBench (ACML 2026 Journal Track): gold triads, a dosage-graded episode grid and evaluation code.</p><p class="lang"><span>Python</span>Archived on Zenodo</p></li>
       <li><h3><a href="https://github.com/sushantaresearch/fedtbml-robust" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>fedtbml-robust</a></h3><p>A benchmark for Byzantine-robust federated detection of trade-based money laundering under strategic poisoning.</p><p class="lang"><span>Python</span>Archived on Zenodo</p></li>
-      <li><h3><a href="https://github.com/sushantaresearch/rapidbench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>rapidbench</a></h3><p>RAPID-Bench: an error-injection benchmark for silent data-quality failures in revenue-analytics pipelines.</p><p class="lang"><span>Python</span>MIT licence</p></li>
-      <li><h3><a href="https://github.com/sushantaresearch/recall-is-not-protection" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>recall-is-not-protection</a></h3><p>Reproducibility archive for “Recall Is Not Protection”, with Shoumya Chowdhury and Anmita Das.</p><p class="lang"><span>Python</span></p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/rapidbench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>rapidbench</a></h3><p>RAPID-Bench (IEEE ICCIT 2026): an error-injection benchmark for silent data-quality failures in revenue-analytics pipelines.</p><p class="lang"><span>Python</span>MIT licence</p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/recall-is-not-protection" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>recall-is-not-protection</a></h3><p>Reproducibility archive for “Recall Is Not Protection” (CompAuto 2026).</p><p class="lang"><span>Python</span></p></li>
       <li class="zen"><h3><a href="https://zenodo.org/search?q=creators.orcid%3A%220009-0007-8071-6971%22" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>All archives on Zenodo</a></h3><p>More than 50 data and code releases with DOIs, linked to my ORCID iD.</p><p class="lang">Zenodo · CERN</p></li>
     </ul>
   </section>
