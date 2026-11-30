@@ -94,7 +94,7 @@ h1 { font-weight: 300; font-size: clamp(3.2rem, 9vw, 5.6rem); line-height: 1; le
 .creds { font-family: var(--sans); font-size: 15.5px; color: var(--muted); margin: 0 0 26px; max-width: 36em; line-height: 1.6; }
 .creds b { color: var(--fg); font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--sans); font-size: 16px; margin-bottom: 22px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--btn-bg); color: var(--btn-fg); text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 500; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); background: var(--btn-bg); color: var(--btn-fg); text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 500; }
 .btn.ghost { background: var(--card); color: var(--fg); border: 1px solid var(--rule); }
 .btn:hover { text-decoration: none; filter: brightness(1.15); }
 .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
@@ -229,6 +229,19 @@ footer p { margin: 0; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--btn-bg); color: var(--btn-fg); font-family: var(--sans); font-size: 14px; padding: 8px 14px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; }
 .toast.show { opacity: 1; }
 
+
+/* additions: Bengali name, upcoming, roles, note */
+.bn { font-family: "Noto Serif Bengali", "Kalpurush", "SolaimanLipi", "Nirmala UI", serif; font-size: 1.15rem; color: var(--muted); margin: -10px 0 22px; letter-spacing: 0.02em; }
+.upcoming { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); padding: 6px 22px 14px; margin: 0 0 28px; }
+.upcoming .sub { margin-top: 14px; }
+.upcoming ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px 22px; }
+.upcoming li { display: flex; flex-direction: column; border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
+.upcoming b { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent); }
+.upcoming span { font-size: 1rem; line-height: 1.4; }
+.roles { list-style: none; margin: -6px 0 30px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.roles li { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; font-size: 1rem; line-height: 1.45; box-shadow: var(--shadow); }
+.fine-note { font-family: var(--sans); font-size: 13.5px; color: var(--muted); margin: -8px 0 12px; }
+
 @media (max-width: 900px) {
   nav.main .opt { display: none; }
 }
@@ -302,6 +315,7 @@ footer p { margin: 0; }
     <div>
       <p class="eyebrow">Customs officer · Researcher · Writer</p>
       <h1>Sushanta Paul</h1>
+      <p class="bn" lang="bn">সুশান্ত পাল</p>
       <p class="quote">Most work on algorithmic risk scoring is written from outside the agencies that deploy it. Mine is not.</p>
       <p class="lede">I audit the machine learning systems used in customs and financial-crime enforcement, from inside one: trade-based money laundering, misinvoicing, selective labels, false-positive burden in screening, and whether an automated decision can survive review.</p>
       <p class="creds"><b>Joint Commissioner of Customs</b>, National Board of Revenue, Bangladesh. First in merit, 30th BCS examination. BSc in Computer Science and Engineering (CUET) and MBA in Finance (IBA, University of Dhaka).</p>
@@ -352,6 +366,15 @@ footer p { margin: 0; }
   <section id="news">
     <p class="kicker">02 · News</p>
     <h2>Recent</h2>
+    <div class="upcoming">
+      <p class="sub">Coming up in December 2026</p>
+      <ul>
+        <li><b>1–4 Dec</b><span>ACML 2026, Melbourne · two journal-track papers</span></li>
+        <li><b>2–4 Dec</b><span>AusDM 2026, Sydney · two papers</span></li>
+        <li><b>3–5 Dec</b><span>CompAuto 2026 · one paper</span></li>
+        <li><b>18–20 Dec</b><span>IEEE ICCIT 2026, Cox's Bazar · two papers</span></li>
+      </ul>
+    </div>
     <ul class="news">
       <li><time datetime="2026-11-20">20–22 November 2026</time><div>Two sole-author journal articles accepted: <i>Scientific Reviews</i> (Springer Nature) and <i>Data Technologies and Applications</i> (Emerald).</div></li>
       <li><time datetime="2026-11-19">19–24 November 2026</time><div>Reviewed for the <i>Journal of Economic Criminology</i> (Elsevier) and <i>SAGE Open</i>.</div></li>
@@ -387,7 +410,7 @@ footer p { margin: 0; }
         <h4><a href="https://doi.org/10.1016/j.jeconc.2026.100244" target="_blank" rel="noopener">Macro–meso–micro analytics for trade-based money laundering risk screening in Bangladesh: A conceptual entity-graph extension</a></h4>
         <p class="authors"><b>Sushanta Paul</b></p>
         <p class="venue"><i>Journal of Economic Criminology</i> (Elsevier), vol. 13, article 100244 · online 19 August 2026</p>
-        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q1</li></ul>
+        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q1 · SJR 0.709</li></ul>
         <p class="sum">A three-level framework that links mirror-statistics anomalies, entity-level trade networks and transaction screening, with an explicit map of which laundering techniques customs data can and cannot screen for. Written as risk screening, not as proof of laundering.</p>
         <p class="plinks"><a href="https://doi.org/10.1016/j.jeconc.2026.100244" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Article</a><button type="button" data-cite="Paul, S. (2026). Macro–meso–micro analytics for trade-based money laundering risk screening in Bangladesh: A conceptual entity-graph extension. Journal of Economic Criminology, 13, 100244. https://doi.org/10.1016/j.jeconc.2026.100244"><svg class="i"><use href="#i-copy"/></svg>Cite</button><span class="id">doi:10.1016/j.jeconc.2026.100244</span></p>
       </article>
@@ -396,7 +419,7 @@ footer p { margin: 0; }
         <h4><a href="https://doi.org/10.1109/ACCESS.2026.3724786" target="_blank" rel="noopener">Who the Screen Flags: Auditing and Mitigating Structure-Conditioned False-Positive Burden in Anti-Money-Laundering Screening</a></h4>
         <p class="authors"><b>Sushanta Paul</b></p>
         <p class="venue"><i>IEEE Access</i>, vol. 14, pp. 129409–129423 · online 18 August 2026</p>
-        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q1</li><li class="t">Code released</li></ul>
+        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q1 · SJR 0.884</li><li class="t">Code released</li></ul>
         <p class="sum">Audits how the false-positive burden of anti-money-laundering screening falls unevenly across account structures, and tests mitigation at fixed alert budgets.</p>
         <p class="plinks"><a href="https://doi.org/10.1109/ACCESS.2026.3724786" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Article</a><a href="https://github.com/sushantaresearch/aml-burden-audit" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a><button type="button" data-cite="Paul, S. (2026). Who the Screen Flags: Auditing and mitigating structure-conditioned false-positive burden in anti-money-laundering screening. IEEE Access, 14, 129409–129423. https://doi.org/10.1109/ACCESS.2026.3724786"><svg class="i"><use href="#i-copy"/></svg>Cite</button><span class="id">doi:10.1109/ACCESS.2026.3724786</span></p>
       </article>
@@ -405,7 +428,7 @@ footer p { margin: 0; }
         <h4><a href="https://doi.org/10.1108/DPRG-05-2026-0329" target="_blank" rel="noopener">Governing trustworthy AI in critical communications infrastructure: an ethical and regulatory framework for 5G/6G Open RAN and network automation</a></h4>
         <p class="authors"><b>Sushanta Paul</b></p>
         <p class="venue"><i>Digital Policy, Regulation and Governance</i> (Emerald), pp. 1–15 · online 21 August 2026</p>
-        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q2</li><li class="t">ABDC B</li></ul>
+        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q2 · SJR 0.674</li><li class="t">ABDC B</li></ul>
         <p class="sum">A structured documentary review of 46 sources across the United States, European Union, United Kingdom, Japan and Singapore. It maps where AI law and telecom assurance leave gaps, and proposes TRACE-5G/6G: Tier, Register, Assure, Control and Evaluate, five functions in one lifecycle.</p>
         <p class="plinks"><a href="https://doi.org/10.1108/DPRG-05-2026-0329" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Article</a><button type="button" data-cite="Paul, S. (2026). Governing trustworthy AI in critical communications infrastructure: An ethical and regulatory framework for 5G/6G Open RAN and network automation. Digital Policy, Regulation and Governance, 1–15. https://doi.org/10.1108/DPRG-05-2026-0329"><svg class="i"><use href="#i-copy"/></svg>Cite</button><span class="id">doi:10.1108/DPRG-05-2026-0329</span></p>
       </article>
@@ -414,7 +437,7 @@ footer p { margin: 0; }
         <h4><a href="https://doi.org/10.1016/j.dib.2026.113365" target="_blank" rel="noopener">Dataset of 400,000 Prozorro public procurement tender records preserved in synchronization-feed order, with derived award-lot tables</a></h4>
         <p class="authors"><b>Sushanta Paul</b></p>
         <p class="venue"><i>Data in Brief</i> (Elsevier), vol. 69, article 113365 · online 19 October 2026</p>
-        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q1</li><li class="t">Data released</li></ul>
+        <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q1 · SJR 0.606</li><li class="t">Data released</li></ul>
         <p class="sum">Public procurement records kept in the order the source feed delivered them: 33,148 eligible award-lots, a fixed November–December 2023 set of 32,800, acquisition and verification code, and a pseudonymised snapshot.</p>
         <p class="plinks"><a href="https://doi.org/10.1016/j.dib.2026.113365" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Article</a><a href="https://doi.org/10.5281/zenodo.23348295" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>Dataset</a><button type="button" data-cite="Paul, S. (2026). Dataset of 400,000 Prozorro public procurement tender records preserved in synchronization-feed order, with derived award-lot tables. Data in Brief, 69, 113365. https://doi.org/10.1016/j.dib.2026.113365"><svg class="i"><use href="#i-copy"/></svg>Cite</button><span class="id">doi:10.1016/j.dib.2026.113365</span></p>
       </article>
@@ -572,7 +595,7 @@ footer p { margin: 0; }
   <section id="service">
     <p class="kicker">05 · Service</p>
     <h2>Peer review</h2>
-    <p class="sec-note">Eleven reviews in 2026: six for journals, each verified on Web of Science and ORCID, and five for conferences. Manuscript details stay confidential.</p>
+    <p class="sec-note">Eleven reviews in 2026: six for journals, each verified on Web of Science and ORCID and each with a reviewer certificate from the publisher, and five for conferences. Manuscript details stay confidential.</p>
     <p class="sub">Journals</p>
     <ul class="revlist">
       <li><span class="j">Journal of Economic Criminology</span><span class="p">Elsevier · November 2026</span></li>
@@ -593,6 +616,13 @@ footer p { margin: 0; }
     <p class="kicker">06 · Background</p>
     <h2>Career and education</h2>
     <p class="sec-note">Fourteen years in customs and revenue administration: customs valuation and tariff classification, post-clearance audit, risk profiling and cargo selectivity, trade facilitation and modernisation, and enforcement against trade-based money laundering, misclassification and customs fraud.</p>
+    <ul class="roles">
+      <li>Headed the Satkhira and Khagrachari VAT Divisions</li>
+      <li>Led an assessment section at Custom House, Chattogram, and assessment groups at Custom House, Benapole</li>
+      <li>Led a team at the Customs Intelligence and Investigation Directorate</li>
+      <li>Additional Project Director, SASEC Integrated Trade Facilitation project (ADB-financed), NBR part</li>
+      <li>Trainer at the Customs, Excise &amp; VAT Training Academy, Chattogram</li>
+    </ul>
     <ol class="tl">
       <li><span class="when">October 2026</span><span class="what">Certificate of Achievement, Data Analytics (Beginner)</span><span class="where">World Customs Organization, CLiKC!</span></li>
       <li class="now"><span class="when">November 2024 to now</span><span class="what">Joint Commissioner of Customs</span><span class="where">National Board of Revenue, Bangladesh</span></li>
@@ -641,16 +671,17 @@ footer p { margin: 0; }
       <a class="mail" id="mail" href="mailto:sushanta.researcher@gmail.com?subject=Hello%20Sushanta">sushanta.researcher@gmail.com</a>
       <button class="copy" id="copy" type="button">Copy address</button>
     </div>
+    <p class="fine-note">Profile figures as of 30 November 2026.</p>
     <ul class="profiles">
       <li><a href="https://orcid.org/0009-0007-8071-6971" target="_blank" rel="noopener"><b>ORCID <svg class="i"><use href="#i-ext"/></svg></b><span>0009-0007-8071-6971</span></a></li>
-      <li><a href="https://scholar.google.com/citations?user=1HGUz1YAAAAJ" target="_blank" rel="noopener"><b>Google Scholar <svg class="i"><use href="#i-ext"/></svg></b><span>Profile 1HGUz1YAAAAJ</span></a></li>
-      <li><a href="https://www.webofscience.com/wos/author/record/QIR-5518-2026" target="_blank" rel="noopener"><b>Web of Science <svg class="i"><use href="#i-ext"/></svg></b><span>ResearcherID QIR-5518-2026</span></a></li>
-      <li><a href="https://www.scopus.com/authid/detail.uri?authorId=60747601500" target="_blank" rel="noopener"><b>Scopus <svg class="i"><use href="#i-ext"/></svg></b><span>Author ID 60747601500</span></a></li>
-      <li><a href="https://www.researchgate.net/profile/Sushanta-Paul-7" target="_blank" rel="noopener"><b>ResearchGate <svg class="i"><use href="#i-ext"/></svg></b><span>Sushanta-Paul-7</span></a></li>
-      <li><a href="https://github.com/sushantaresearch" target="_blank" rel="noopener"><b>GitHub <svg class="i"><use href="#i-ext"/></svg></b><span>sushantaresearch</span></a></li>
-      <li><a href="https://zenodo.org/search?q=creators.orcid%3A%220009-0007-8071-6971%22" target="_blank" rel="noopener"><b>Zenodo <svg class="i"><use href="#i-ext"/></svg></b><span>Data and code archives</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user=1HGUz1YAAAAJ" target="_blank" rel="noopener"><b>Google Scholar <svg class="i"><use href="#i-ext"/></svg></b><span>3 citations · h-index 1</span></a></li>
+      <li><a href="https://www.webofscience.com/wos/author/record/QIR-5518-2026" target="_blank" rel="noopener"><b>Web of Science <svg class="i"><use href="#i-ext"/></svg></b><span>QIR-5518-2026 · 6 verified reviews</span></a></li>
+      <li><a href="https://www.scopus.com/authid/detail.uri?authorId=60747601500" target="_blank" rel="noopener"><b>Scopus <svg class="i"><use href="#i-ext"/></svg></b><span>4 documents · h-index 1</span></a></li>
+      <li><a href="https://www.researchgate.net/profile/Sushanta-Paul-7" target="_blank" rel="noopener"><b>ResearchGate <svg class="i"><use href="#i-ext"/></svg></b><span>6 items · 4 citations</span></a></li>
+      <li><a href="https://github.com/sushantaresearch" target="_blank" rel="noopener"><b>GitHub <svg class="i"><use href="#i-ext"/></svg></b><span>sushantaresearch · 7 public repositories</span></a></li>
+      <li><a href="https://zenodo.org/search?q=creators.orcid%3A%220009-0007-8071-6971%22" target="_blank" rel="noopener"><b>Zenodo <svg class="i"><use href="#i-ext"/></svg></b><span>51 open data and code archives</span></a></li>
       <li><a href="https://www.linkedin.com/in/sushantapaulresearch" target="_blank" rel="noopener"><b>LinkedIn <svg class="i"><use href="#i-ext"/></svg></b><span>sushantapaulresearch</span></a></li>
-      <li><a href="https://www.youtube.com/@SushantaPaulCareerAdda" target="_blank" rel="noopener"><b>YouTube <svg class="i"><use href="#i-ext"/></svg></b><span>@SushantaPaulCareerAdda</span></a></li>
+      <li><a href="https://www.youtube.com/@SushantaPaulCareerAdda" target="_blank" rel="noopener"><b>YouTube <svg class="i"><use href="#i-ext"/></svg></b><span>Career Adda · 572K subscribers</span></a></li>
     </ul>
   </section>
 
