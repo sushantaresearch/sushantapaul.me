@@ -568,6 +568,8 @@ footer a:hover { color: var(--accent); }
 @media (min-width: 561px) and (max-width: 900px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .certs li:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: stretch; } .certs li:last-child:nth-child(odd) img { width: 33%; height: auto; aspect-ratio: 10 / 7; border-bottom: 0; border-right: 1px solid var(--line); flex: none; } .certs li:last-child:nth-child(odd) .ct { display: flex; flex-direction: column; justify-content: center; padding: 20px 28px; } .certs li:last-child:nth-child(odd) h3 { font-size: 1.4rem; } }
 @media (max-width: 560px) { .certs { grid-template-columns: minmax(0, 1fr); gap: 12px; } .certs .ct { padding: 12px 16px 16px; } }
 @media print { .certs li { box-shadow: none; break-inside: avoid; } }
+@media (min-width: 901px) { .certs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .certs li { grid-column: span 2; } .certs li:last-child:nth-child(3n+2), .certs li:nth-last-child(2):nth-child(3n+1) { grid-column: span 3; } .certs li:last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
+@media (max-width: 1020px) { .events li:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; gap: 14px; } }
 </style>
 </head>
 <body>
