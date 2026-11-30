@@ -20,39 +20,46 @@
 <style>
 /* Layout: single long scroll. Sticky header; hero with portrait right; stats strip; topic tiles that filter the paper list; dated news; papers grouped by type; code and data cards; review service; timeline; talks and writing; contact. */
 :root {
-  --bg: #faf9f6;
-  --fg: #1b1a18;
-  --muted: #5c5a53;
-  --soft: #f0eee9;
-  --card: #ffffff;
-  --rule: #dcd9d1;
-  --accent: #1e5b52;
-  --accent-soft: #e3efec;
-  --gold: #8a5a12;
-  --gold-soft: #f6ecda;
-  --btn-bg: #1b1a18;
-  --btn-fg: #faf9f6;
-  --head-bg: rgba(250, 249, 246, 0.86);
+  --bg: #f6f4ef;
+  --fg: #26251f;
+  --muted: #646157;
+  --soft: #eeebe4;
+  --card: #fffdf9;
+  --rule: #e1ddd3;
+  --accent: #2e6c61;
+  --accent-soft: #e2eeea;
+  --wash: rgba(46, 108, 97, 0.10);
+  --gold: #87611e;
+  --gold-soft: #f4ead6;
+  --btn-bg: #2e6c61;
+  --btn-fg: #fbfaf6;
+  --head-bg: rgba(246, 244, 239, 0.82);
+  --shadow: 0 1px 2px rgba(38, 37, 31, 0.04), 0 10px 28px -18px rgba(38, 37, 31, 0.28);
+  --radius: 14px;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #131312; --fg: #ecebe6; --muted: #a8a69e; --soft: #1d1d1b; --card: #191918; --rule: #33322e;
-    --accent: #86c9bb; --accent-soft: #1b2e2a; --gold: #e0b46a; --gold-soft: #2e2617;
-    --btn-bg: #ecebe6; --btn-fg: #131312; --head-bg: rgba(19, 19, 18, 0.86); color-scheme: dark;
+    --bg: #161614; --fg: #e8e5dd; --muted: #a7a399; --soft: #1f1e1b; --card: #1b1a18; --rule: #302e2a;
+    --accent: #8ccbbb; --accent-soft: #1a2c28; --wash: rgba(140, 203, 187, 0.08); --gold: #dcb36e; --gold-soft: #2c2518;
+    --btn-bg: #8ccbbb; --btn-fg: #121211; --head-bg: rgba(22, 22, 20, 0.82);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -18px rgba(0, 0, 0, 0.7); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #131312; --fg: #ecebe6; --muted: #a8a69e; --soft: #1d1d1b; --card: #191918; --rule: #33322e;
-  --accent: #86c9bb; --accent-soft: #1b2e2a; --gold: #e0b46a; --gold-soft: #2e2617;
-  --btn-bg: #ecebe6; --btn-fg: #131312; --head-bg: rgba(19, 19, 18, 0.86); color-scheme: dark;
+  --bg: #161614; --fg: #e8e5dd; --muted: #a7a399; --soft: #1f1e1b; --card: #1b1a18; --rule: #302e2a;
+  --accent: #8ccbbb; --accent-soft: #1a2c28; --wash: rgba(140, 203, 187, 0.08); --gold: #dcb36e; --gold-soft: #2c2518;
+  --btn-bg: #8ccbbb; --btn-fg: #121211; --head-bg: rgba(22, 22, 20, 0.82);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -18px rgba(0, 0, 0, 0.7); color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font-family: var(--serif); font-size: 19px; line-height: 1.58;
+  margin: 0; color: var(--fg);
+  background: radial-gradient(1100px 620px at 88% -8%, var(--wash), transparent 62%), radial-gradient(900px 520px at -10% 4%, var(--wash), transparent 58%), var(--bg);
+  background-repeat: no-repeat; background-color: var(--bg);
+  font-family: var(--serif); font-size: 19px; line-height: 1.66;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 .gut { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -88,7 +95,7 @@ h1 { font-weight: 300; font-size: clamp(3.2rem, 9vw, 5.6rem); line-height: 1; le
 .creds b { color: var(--fg); font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--sans); font-size: 16px; margin-bottom: 22px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--btn-bg); color: var(--btn-fg); text-decoration: none; padding: 12px 18px; border-radius: 999px; font-weight: 500; }
-.btn.ghost { background: none; color: var(--fg); border: 1px solid var(--rule); }
+.btn.ghost { background: var(--card); color: var(--fg); border: 1px solid var(--rule); }
 .btn:hover { text-decoration: none; filter: brightness(1.15); }
 .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
 .ids { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 14px; }
@@ -96,29 +103,29 @@ h1 { font-weight: 300; font-size: clamp(3.2rem, 9vw, 5.6rem); line-height: 1; le
 .ids a:hover { border-color: var(--accent); color: var(--accent); }
 .ids .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .portrait { margin: 0; position: relative; }
-.portrait::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--accent); border-radius: 4px; z-index: 0; }
-.portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 20%; background: var(--soft); border-radius: 4px; }
+.portrait::before { content: ""; position: absolute; inset: 20px -20px -20px 20px; background: var(--accent-soft); border-radius: 22px; z-index: 0; }
+.portrait img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 20%; background: var(--soft); border-radius: 22px; box-shadow: var(--shadow); }
 .portrait figcaption { position: relative; z-index: 1; font-family: var(--sans); font-size: 13.5px; color: var(--muted); margin-top: 28px; }
 
 /* stats */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--fg); margin: 0 0 clamp(60px, 9vw, 108px); padding: 0; list-style: none; }
-.stats li { padding: 16px 16px 6px 0; }
-.stats li + li { padding-left: 20px; border-left: 1px solid var(--rule); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 0 clamp(64px, 9vw, 112px); padding: 8px 6px; list-style: none; }
+.stats li { padding: 14px 18px 10px; }
+.stats li + li { border-left: 1px solid var(--rule); }
 .stats .n { display: block; font-weight: 300; font-size: clamp(2.7rem, 6.5vw, 3.9rem); line-height: 1.05; color: var(--accent); font-variant-numeric: lining-nums; }
 .stats .l { display: block; font-family: var(--sans); font-size: 15.5px; color: var(--muted); }
 
 /* sections */
-section { margin-bottom: clamp(60px, 9vw, 108px); }
+section { margin-bottom: clamp(72px, 10vw, 124px); }
 .kicker { font-family: var(--sans); font-size: 13.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; font-weight: 500; }
 h2 { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.08; margin: 0 0 16px; letter-spacing: -0.008em; }
 .sec-note { color: var(--muted); max-width: 38em; margin: 0 0 30px; }
 .sub { font-family: var(--sans); font-size: 13.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 34px 0 10px; font-weight: 500; }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; }
-.tile button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; width: 100%; height: 100%; background: var(--soft); padding: 22px 22px 24px; border-radius: 6px; border: 1px solid transparent; transition: border-color .15s, transform .15s; }
+.tile button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; width: 100%; height: 100%; background: var(--card); padding: 22px 22px 24px; border-radius: var(--radius); border: 1px solid var(--rule); box-shadow: var(--shadow); transition: border-color .2s, transform .2s; }
 .tile button:hover { border-color: var(--accent); transform: translateY(-2px); }
 .tile button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.tile.all button { background: var(--accent-soft); }
+.tile.all button { background: var(--accent-soft); border-color: transparent; box-shadow: none; }
 .tile .n { grid-row: span 2; font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--accent); min-width: 1ch; }
 .tile h3 { margin: 4px 0 0; font-size: 1.3rem; font-weight: 500; line-height: 1.25; }
 .tile p { grid-column: 2; margin: 0; font-family: var(--sans); font-size: 15.5px; color: var(--muted); line-height: 1.5; }
@@ -162,7 +169,8 @@ h2 { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.08; m
 
 /* code */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
-.cards li { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px; transition: border-color .15s; }
+.cards li { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; transition: border-color .2s, transform .2s; }
+.cards li:hover { transform: translateY(-2px); }
 .cards li:hover { border-color: var(--accent); }
 .cards h3 { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
 .cards h3 a { color: var(--fg); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
@@ -190,7 +198,7 @@ h2 { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.08; m
 
 /* talks and writing */
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-.card { background: var(--soft); padding: 26px; border-radius: 6px; display: flex; flex-direction: column; }
+.card { background: var(--card); border: 1px solid var(--rule); box-shadow: var(--shadow); padding: 28px; border-radius: var(--radius); display: flex; flex-direction: column; }
 .card h3 { margin: 0 0 8px; font-size: 1.4rem; font-weight: 500; }
 .card p { margin: 0 0 14px; font-size: 1.04rem; }
 .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 4px 0 18px; padding: 0; }
@@ -201,7 +209,7 @@ h2 { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.08; m
 .card .fine { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: 10px 0 0; }
 
 /* contact */
-.contact { background: var(--soft); border-radius: 8px; padding: clamp(24px, 5vw, 48px); }
+.contact { background: linear-gradient(160deg, var(--accent-soft), var(--soft) 70%); border-radius: 22px; padding: clamp(24px, 5vw, 52px); }
 .contact h2 { margin-bottom: 12px; }
 .contact p { max-width: 34em; margin: 0 0 18px; }
 .mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 28px; font-family: var(--sans); }
@@ -228,7 +236,7 @@ footer p { margin: 0; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .portrait { max-width: 400px; margin-right: 18px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stats li:nth-child(3) { border-left: 0; }
   .stats li:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 8px; padding-top: 18px; }
 }
 @media (max-width: 640px) {
@@ -241,6 +249,12 @@ footer p { margin: 0; }
   .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .paper::before { left: -10px; }
   .mini b { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > :nth-child(2) { animation-delay: .18s; }
+  .stats { animation: rise .9s .3s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print {
@@ -311,8 +325,8 @@ footer p { margin: 0; }
   </div>
 
   <ul class="stats" aria-label="At a glance">
-    <li><span class="n">4</span><span class="l">journal articles</span></li>
-    <li><span class="n">3</span><span class="l">in Scimago Q1 journals</span></li>
+    <li><span class="n">4</span><span class="l">journal articles published, 3 in Scimago Q1</span></li>
+    <li><span class="n">8</span><span class="l">more papers accepted</span></li>
     <li><span class="n">11</span><span class="l">peer reviews in 2026</span></li>
     <li><span class="n">50+</span><span class="l">open data and code archives</span></li>
   </ul>
@@ -323,11 +337,11 @@ footer p { margin: 0; }
     <p class="sec-note">Five lines of work. Each asks whether a screening, scoring or answering system can be checked, explained and trusted. Pick one to filter the papers.</p>
     <ul class="tiles">
       <li class="tile"><button type="button" data-topic="aml"><span class="n">3</span><h3>Money laundering and trade screening</h3><p>Risk screening for trade-based money laundering, and who bears the false alarms.</p></button></li>
-      <li class="tile"><button type="button" data-topic="customs"><span class="n">5</span><h3>Customs revenue and audit targeting</h3><p>Choosing what to audit when capacity is scarce and past labels are biased.</p></button></li>
-      <li class="tile"><button type="button" data-topic="gov"><span class="n">2</span><h3>AI governance</h3><p>Oversight of AI in critical infrastructure, and in states that cannot yet audit a model.</p></button></li>
+      <li class="tile"><button type="button" data-topic="customs"><span class="n">6</span><h3>Customs revenue and audit targeting</h3><p>Choosing what to audit when capacity is scarce and past labels are biased.</p></button></li>
+      <li class="tile"><button type="button" data-topic="gov"><span class="n">3</span><h3>AI governance</h3><p>Oversight of AI in critical infrastructure, and in states that cannot yet audit a model.</p></button></li>
       <li class="tile"><button type="button" data-topic="rag"><span class="n">4</span><h3>Retrieval and language models</h3><p>Noisy retrieval, hallucination, and legal question answering in Bengali and English.</p></button></li>
       <li class="tile"><button type="button" data-topic="data"><span class="n">2</span><h3>Open data and reproducibility</h3><p>Datasets, code and archives that let others check the work.</p></button></li>
-      <li class="tile all"><button type="button" data-topic="all"><span class="n">16</span><h3>Everything</h3><p>Published and accepted papers, the preprint and the dataset in one list.</p></button></li>
+      <li class="tile all"><button type="button" data-topic="all"><span class="n">18</span><h3>Everything</h3><p>Published and accepted papers, the preprint and the dataset in one list.</p></button></li>
     </ul>
     <p class="sub">Topics</p>
     <ul class="chips" aria-label="Research topics">
@@ -339,11 +353,13 @@ footer p { margin: 0; }
     <p class="kicker">02 · News</p>
     <h2>Recent</h2>
     <ul class="news">
-      <li><time datetime="2026-11">November 2026</time><div>One paper accepted for oral presentation at IEEE ICCIT 2026 and a second conditionally accepted. Reviewed for the <i>Journal of Economic Criminology</i> (Elsevier) and <i>SAGE Open</i>.</div></li>
+      <li><time datetime="2026-11-20">20–22 November 2026</time><div>Two sole-author journal articles accepted: <i>Scientific Reviews</i> (Springer Nature) and <i>Data Technologies and Applications</i> (Emerald).</div></li>
+      <li><time datetime="2026-11-19">19–24 November 2026</time><div>Reviewed for the <i>Journal of Economic Criminology</i> (Elsevier) and <i>SAGE Open</i>.</div></li>
+      <li><time datetime="2026-11-18">18 November 2026</time><div>IEEE ICCIT 2026: one paper accepted for oral presentation and a second conditionally accepted.</div></li>
       <li><time datetime="2026-10-19">19 October 2026</time><div>Data article published in <i>Data in Brief</i> (Elsevier), with the dataset and code on Zenodo.</div></li>
-      <li><time datetime="2026-10-11">11 October 2026</time><div>Completed the World Customs Organization CLiKC! course “Data Analytics, Beginner”. Reviewed for <i>Applied Economics</i> and the <i>Journal of Shipping and Trade</i>.</div></li>
+      <li><time datetime="2026-10-10">10–11 October 2026</time><div>Completed the World Customs Organization CLiKC! course “Data Analytics, Beginner”. Reviewed for <i>Applied Economics</i> and the <i>Journal of Shipping and Trade</i>.</div></li>
       <li><time datetime="2026-10-08">8–9 October 2026</time><div>“BanglaGovRAG” presented at MIET 2026, Noakhali Science and Technology University.</div></li>
-      <li><time datetime="2026-10-02">2 October 2026</time><div>Two papers accepted to the ACML 2026 Journal Track, for the journal <i>Machine Learning</i> (Springer).</div></li>
+      <li><time datetime="2026-10-02">2 October 2026</time><div>Two papers accepted to the ACML 2026 Journal Track for the journal <i>Machine Learning</i> (Springer), subject to presentation at ACML 2026.</div></li>
       <li><time datetime="2026-09">2–5 September 2026</time><div>Two co-authored papers presented at IEEE IRAI 2026 in Melbourne, with colleagues from the University of Melbourne.</div></li>
       <li><time datetime="2026-08-24">24 August 2026</time><div>Two papers accepted at AusDM 2026, the Australasian Data Science and Machine Learning Conference (Springer CCIS).</div></li>
       <li><time datetime="2026-08">18–21 August 2026</time><div>Three journal articles in four days: <i>IEEE Access</i> (18 Aug), <i>Journal of Economic Criminology</i> (19 Aug) and <i>Digital Policy, Regulation and Governance</i> (21 Aug).</div></li>
@@ -353,7 +369,7 @@ footer p { margin: 0; }
   <section id="papers">
     <p class="kicker">03 · Publications</p>
     <h2>Papers</h2>
-    <p class="sec-note">Published work is on my ORCID record and was checked against its DOI records on 30 November 2026. Accepted papers are listed from their acceptance letters and will link here once they are out. All journal articles are open access.</p>
+    <p class="sec-note">Published work is on my ORCID record and was checked against its DOI records on 30 November 2026. Accepted papers are listed from their acceptance letters and will link here once they are out. All published journal articles are open access.</p>
     <div class="filterbar" role="group" aria-label="Filter papers by topic">
       <button type="button" data-topic="all" aria-pressed="true">All</button>
       <button type="button" data-topic="aml" aria-pressed="false">Money laundering</button>
@@ -372,7 +388,7 @@ footer p { margin: 0; }
         <p class="authors"><b>Sushanta Paul</b></p>
         <p class="venue"><i>Journal of Economic Criminology</i> (Elsevier), vol. 13, article 100244 · online 19 August 2026</p>
         <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q1</li></ul>
-        <p class="sum">A three-level framework that links mirror-statistics anomalies, entity-level trade networks and transaction screening, with an explicit map of which laundering techniques customs data can and cannot detect. Written as risk screening, not as proof of laundering.</p>
+        <p class="sum">A three-level framework that links mirror-statistics anomalies, entity-level trade networks and transaction screening, with an explicit map of which laundering techniques customs data can and cannot screen for. Written as risk screening, not as proof of laundering.</p>
         <p class="plinks"><a href="https://doi.org/10.1016/j.jeconc.2026.100244" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Article</a><button type="button" data-cite="Paul, S. (2026). Macro–meso–micro analytics for trade-based money laundering risk screening in Bangladesh: A conceptual entity-graph extension. Journal of Economic Criminology, 13, 100244. https://doi.org/10.1016/j.jeconc.2026.100244"><svg class="i"><use href="#i-copy"/></svg>Cite</button><span class="id">doi:10.1016/j.jeconc.2026.100244</span></p>
       </article>
 
@@ -390,7 +406,7 @@ footer p { margin: 0; }
         <p class="authors"><b>Sushanta Paul</b></p>
         <p class="venue"><i>Digital Policy, Regulation and Governance</i> (Emerald), pp. 1–15 · online 21 August 2026</p>
         <ul class="badges"><li>Open access</li><li>CC BY 4.0</li><li class="q">Scimago Q2</li><li class="t">ABDC B</li></ul>
-        <p class="sum">A documentary review of 46 sources across the United States, European Union, United Kingdom, Japan and Singapore. It proposes TRACE-5G/6G, a five-function lifecycle for governing AI in open radio networks.</p>
+        <p class="sum">A structured documentary review of 46 sources across the United States, European Union, United Kingdom, Japan and Singapore. It maps where AI law and telecom assurance leave gaps, and proposes TRACE-5G/6G: Tier, Register, Assure, Control and Evaluate, five functions in one lifecycle.</p>
         <p class="plinks"><a href="https://doi.org/10.1108/DPRG-05-2026-0329" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Article</a><button type="button" data-cite="Paul, S. (2026). Governing trustworthy AI in critical communications infrastructure: An ethical and regulatory framework for 5G/6G Open RAN and network automation. Digital Policy, Regulation and Governance, 1–15. https://doi.org/10.1108/DPRG-05-2026-0329"><svg class="i"><use href="#i-copy"/></svg>Cite</button><span class="id">doi:10.1108/DPRG-05-2026-0329</span></p>
       </article>
 
@@ -409,8 +425,8 @@ footer p { margin: 0; }
 
       <article class="paper" data-topic="gov">
         <h4>When the Regulator Cannot Read the Model: Technical Governance Capacity Gaps and AI Safety in Developing Countries</h4>
-        <p class="authors">With Shoumya Chowdhury and Anmita Das (University of Melbourne)</p>
-        <p class="venue"><i>IEEE International Conference on Responsible Artificial Intelligence (IRAI 2026)</i>, Melbourne · presented 4 September 2026 · paper IRAI26-000306</p>
+        <p class="authors">Shoumya Chowdhury, Anmita Das and <b>Sushanta Paul</b></p>
+        <p class="venue"><i>IEEE International Conference on Responsible Artificial Intelligence (IRAI 2026)</i>, La Trobe University, Melbourne · presented 4 September 2026 · paper IRAI26-000306</p>
         <ul class="badges"><li class="t">Proceedings to IEEE Xplore</li></ul>
         <p class="sum">Argues that AI safety in developing countries is mainly a capacity problem, using Bangladesh’s National AI Policy 2026–2030 as the case, and proposes a five-pillar Minimum Viable Oversight Framework for regulators who cannot yet audit a model but must govern it.</p>
       </article>
@@ -418,7 +434,7 @@ footer p { margin: 0; }
       <article class="paper" data-topic="rag">
         <h4>Comparing Retrieval-Augmented Generation Configurations under Noisy Retrieval: A Taxonomic Review of Hallucination Behaviour</h4>
         <p class="authors">Anmita Das, Shoumya Chowdhury and <b>Sushanta Paul</b></p>
-        <p class="venue"><i>IEEE International Conference on Responsible Artificial Intelligence (IRAI 2026)</i>, Melbourne · presented 3 September 2026 · paper IRAI26-000308</p>
+        <p class="venue"><i>IEEE International Conference on Responsible Artificial Intelligence (IRAI 2026)</i>, La Trobe University, Melbourne · presented 3 September 2026 · paper IRAI26-000308</p>
         <ul class="badges"><li class="t">Proceedings to IEEE Xplore</li><li class="t">Supplement released</li></ul>
         <p class="sum">A PRISMA-style review of 116 studies: a taxonomy of retrieval noise, eight RAG configurations mapped onto one pipeline view, and a noise-stratified benchmark protocol with first measurements on 200 NQ-Open queries.</p>
         <p class="plinks"><a href="https://doi.org/10.5281/zenodo.22277489" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>Supplement</a></p>
@@ -434,21 +450,37 @@ footer p { margin: 0; }
     </div>
 
     <div class="group" data-group>
-      <h3>Accepted <span>6 accepted · 1 conditional</span></h3>
+      <h3>Accepted <span>8 accepted · 1 conditional</span></h3>
+
+      <article class="paper" data-topic="gov">
+        <h4>From risk lists to answerable decisions: a mechanism–institution–control framework for generative AI in employment and public administration</h4>
+        <p class="authors"><b>Sushanta Paul</b></p>
+        <p class="venue"><i>Scientific Reviews</i> (Springer Nature) · accepted 20 November 2026 · in production</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Journal</li><li class="t">Open access</li></ul>
+        <p class="sum">Proposes a mechanism–institution–control framework that turns lists of generative-AI risks into decisions someone can answer for, in employment and in public administration.</p>
+      </article>
+
+      <article class="paper" data-topic="customs">
+        <h4>Auditing offline model selection under selective labels: an exact-budget benchmark</h4>
+        <p class="authors"><b>Sushanta Paul</b></p>
+        <p class="venue"><i>Data Technologies and Applications</i> (Emerald) · accepted 22 November 2026</p>
+        <ul class="badges"><li class="q">Accepted</li><li class="t">Journal</li></ul>
+        <p class="sum">An audit framework and reproducible benchmark for choosing a targeting model offline when outcomes are known only for cases that were inspected, under an exact inspection budget, on four public datasets, two of them synthetic customs data.</p>
+      </article>
 
       <article class="paper" data-topic="aml">
         <h4>TBML-NoiseBench: A Noise-Stratified Benchmark for Auditable Retrieval-Augmented Reasoning on Trade-Based Money Laundering</h4>
         <p class="authors"><b>Sushanta Paul</b>, Anmita Das and Shoumya Chowdhury</p>
-        <p class="venue"><i>Machine Learning</i> (Springer), via the ACML 2026 Journal Track · accepted October 2026</p>
+        <p class="venue"><i>Machine Learning</i> (Springer), via the ACML 2026 Journal Track · accepted October 2026, subject to presentation at ACML 2026, Melbourne, 1–4 December</p>
         <ul class="badges"><li class="q">Accepted</li><li class="t">Journal</li><li class="t">Code and data released</li></ul>
-        <p class="sum">A benchmark of 150 enforcement-anchored gold triads and a 2,250-episode noise grid, with a protocol for checking whether retrieval-augmented reasoning about trade-based money laundering can be audited claim by claim.</p>
+        <p class="sum">A benchmark of 184 enforcement-anchored gold triads across ten laundering typologies, a dosage-graded grid of frozen retrieval episodes, and CLEA, a claim-level evidence-attribution metric, for testing how retrieval-augmented reasoning about trade-based money laundering degrades under contaminated retrieval.</p>
         <p class="plinks"><a href="https://github.com/sushantaresearch/tbml-noisebench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a><a href="https://doi.org/10.5281/zenodo.20783159" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>Archive</a></p>
       </article>
 
       <article class="paper" data-topic="rag">
         <h4>Knowing When Not to Answer: Noise-Conditional Hallucination Risk Estimation and Shift-Robust Selective Generation for Retrieval-Augmented Language Models</h4>
         <p class="authors">Anmita Das, Shoumya Chowdhury and <b>Sushanta Paul</b></p>
-        <p class="venue"><i>Machine Learning</i> (Springer), via the ACML 2026 Journal Track · accepted October 2026</p>
+        <p class="venue"><i>Machine Learning</i> (Springer), via the ACML 2026 Journal Track · accepted October 2026, subject to presentation at ACML 2026, Melbourne, 1–4 December</p>
         <ul class="badges"><li class="q">Accepted</li><li class="t">Journal</li></ul>
         <p class="sum">Estimates the risk of a hallucinated answer from the kind of retrieval noise in play, and lets a retrieval-augmented model decline to answer when that risk cannot be certified low.</p>
       </article>
@@ -456,7 +488,7 @@ footer p { margin: 0; }
       <article class="paper" data-topic="rag">
         <h4>Order-Invariant Retrieval-Augmented Generation: Certifying and Achieving Robustness to Passage Ordering under Retrieval Noise</h4>
         <p class="authors">Anmita Das, Shoumya Chowdhury and <b>Sushanta Paul</b></p>
-        <p class="venue"><i>24th Australasian Data Science and Machine Learning Conference (AusDM 2026)</i>, Sydney · Springer CCIS · accepted August 2026</p>
+        <p class="venue"><i>24th Australasian Data Science and Machine Learning Conference (AusDM 2026)</i>, Sydney, 2–4 December · Springer CCIS · accepted August 2026</p>
         <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li></ul>
         <p class="sum">Formalises order-invariance for retrieval-augmented generation, measures worst-case sensitivity to passage order, and combines evidence in an order-insensitive way that cuts order-induced errors, most sharply when a contradictory passage comes first.</p>
       </article>
@@ -464,24 +496,24 @@ footer p { margin: 0; }
       <article class="paper" data-topic="customs">
         <h4>Learning from Public Import Refusals: A Temporal Benchmark for AI-Assisted Import Risk Triage under Confidentiality Constraints</h4>
         <p class="authors"><b>Sushanta Paul</b>, with Anmita Das and Shoumya Chowdhury</p>
-        <p class="venue"><i>24th Australasian Data Science and Machine Learning Conference (AusDM 2026)</i>, Sydney · Springer CCIS · accepted August 2026</p>
+        <p class="venue"><i>24th Australasian Data Science and Machine Learning Conference (AusDM 2026)</i>, Sydney, 2–4 December · Springer CCIS · accepted August 2026</p>
         <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li></ul>
-        <p class="sum">Builds a time-ordered benchmark from public import-refusal records, so import risk triage models can be tested when real customs declarations are confidential.</p>
+        <p class="sum">A time-ordered benchmark built from public import-refusal records, for testing AI-assisted import risk triage when real customs declarations cannot be shared.</p>
       </article>
 
       <article class="paper" data-topic="customs">
         <h4>Silent Data-Quality Failures in AI-Generated Revenue-Analytics Pipelines: An Error-Injection Benchmark</h4>
         <p class="authors"><b>Sushanta Paul</b>, Shoumya Chowdhury and Anmita Das</p>
-        <p class="venue"><i>29th International Conference on Computer and Information Technology (IEEE ICCIT 2026)</i> · oral presentation · accepted November 2026</p>
+        <p class="venue"><i>29th International Conference on Computer and Information Technology (IEEE ICCIT 2026)</i>, Cox's Bazar, 18–20 December · oral presentation · accepted November 2026</p>
         <ul class="badges"><li class="q">Accepted</li><li class="t">Conference</li><li class="t">Code released</li></ul>
-        <p class="sum">RAPID-Bench injects realistic data errors into AI-generated revenue-analytics code to measure the failures that run without crashing but give wrong numbers.</p>
+        <p class="sum">RAPID-Bench injects data-quality errors into AI-generated revenue-analytics pipelines and measures the silent failures: runs that finish without an error but return wrong figures.</p>
         <p class="plinks"><a href="https://github.com/sushantaresearch/rapidbench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a></p>
       </article>
 
       <article class="paper" data-topic="customs">
         <h4>Beyond Hierarchical Distance: Duty-Weighted Evaluation of Automated HS Code Classification for Customs Revenue Protection</h4>
         <p class="authors"><b>Sushanta Paul</b>, Shoumya Chowdhury and Anmita Das</p>
-        <p class="venue"><i>29th International Conference on Computer and Information Technology (IEEE ICCIT 2026)</i> · poster presentation · conditionally accepted November 2026</p>
+        <p class="venue"><i>29th International Conference on Computer and Information Technology (IEEE ICCIT 2026)</i>, Cox's Bazar, 18–20 December · poster presentation · conditionally accepted November 2026</p>
         <ul class="badges"><li class="q">Conditionally accepted</li><li class="t">Conference</li><li class="t">Data and code released</li></ul>
         <p class="sum">Scores automated tariff classifiers by the duty revenue their errors put at risk, rather than by how far a wrong code sits from the right one in the HS hierarchy.</p>
         <p class="plinks"><a href="https://doi.org/10.5281/zenodo.24464392" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>Data and code</a></p>
@@ -504,7 +536,7 @@ footer p { margin: 0; }
         <p class="authors"><b>Sushanta Paul</b></p>
         <p class="venue"><i>SSRN</i> preprint · posted July 2026</p>
         <ul class="badges"><li class="t">Code released</li></ul>
-        <p class="sum">Recasts customs audit targeting as estimation under selective labels: using the post-clearance audit arm to target undervaluation when audit capacity is small and past labels are biased.</p>
+        <p class="sum">Recasts customs audit targeting as estimation under selective labels, using post-clearance audit to target undervaluation when audit capacity is small and past labels are biased. Results come from a simulation calibrated to realistic operating points and still need testing on real audit data.</p>
         <p class="plinks"><a href="https://doi.org/10.2139/ssrn.7102071" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Preprint</a><a href="https://github.com/sushantaresearch/postclearance-selection-robust" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>Code</a><a href="https://doi.org/10.5281/zenodo.20941356" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>Archive</a><span class="id">doi:10.2139/ssrn.7102071</span></p>
       </article>
     </div>
@@ -525,14 +557,14 @@ footer p { margin: 0; }
   <section id="code">
     <p class="kicker">04 · Open science</p>
     <h2>Code and data</h2>
-    <p class="sec-note">Public repositories on GitHub, and archived releases with DOIs on Zenodo. Data under CC BY 4.0, code mostly under MIT.</p>
+    <p class="sec-note">Public repositories on GitHub, and archived releases with DOIs on Zenodo. Code mostly under the MIT licence, data under CC BY 4.0.</p>
     <ul class="cards">
-      <li><h3><a href="https://github.com/sushantaresearch/aml-burden-audit" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>aml-burden-audit</a></h3><p>Code and result artifacts for “Who the Screen Flags” (IEEE Access).</p><p class="lang"><span>Python</span>MIT licence</p></li>
-      <li><h3><a href="https://github.com/sushantaresearch/postclearance-selection-robust" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>postclearance-selection-robust</a></h3><p>Reproducibility package for “Protecting Customs Revenue with Scarce Audit Capacity”.</p><p class="lang"><span>Python</span></p></li>
-      <li><h3><a href="https://github.com/sushantaresearch/tbml-noisebench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>tbml-noisebench</a></h3><p>Code and data for TBML-NoiseBench (ACML 2026 Journal Track): gold triads, a dosage-graded episode grid and evaluation code.</p><p class="lang"><span>Python</span>Archived on Zenodo</p></li>
-      <li><h3><a href="https://github.com/sushantaresearch/fedtbml-robust" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>fedtbml-robust</a></h3><p>A benchmark for Byzantine-robust federated detection of trade-based money laundering under strategic poisoning.</p><p class="lang"><span>Python</span>Archived on Zenodo</p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/aml-burden-audit" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>aml-burden-audit</a></h3><p>Code and results for “Who the Screen Flags” (IEEE Access).</p><p class="lang"><span>Python</span>MIT licence</p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/postclearance-selection-robust" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>postclearance-selection-robust</a></h3><p>Reproducibility package for “Protecting Customs Revenue with Scarce Audit Capacity”.</p><p class="lang"><span>Python</span>MIT licence</p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/tbml-noisebench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>tbml-noisebench</a></h3><p>Code and data for TBML-NoiseBench (ACML 2026 Journal Track): gold triads, a dosage-graded episode grid and evaluation code.</p><p class="lang"><span>Python</span>CC BY 4.0 on Zenodo</p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/fedtbml-robust" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>fedtbml-robust</a></h3><p>A benchmark for Byzantine-robust federated detection of trade-based money laundering under strategic poisoning.</p><p class="lang"><span>Python</span>MIT licence · on Zenodo</p></li>
       <li><h3><a href="https://github.com/sushantaresearch/rapidbench" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>rapidbench</a></h3><p>RAPID-Bench (IEEE ICCIT 2026): an error-injection benchmark for silent data-quality failures in revenue-analytics pipelines.</p><p class="lang"><span>Python</span>MIT licence</p></li>
-      <li><h3><a href="https://github.com/sushantaresearch/recall-is-not-protection" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>recall-is-not-protection</a></h3><p>Reproducibility archive for “Recall Is Not Protection” (CompAuto 2026).</p><p class="lang"><span>Python</span></p></li>
+      <li><h3><a href="https://github.com/sushantaresearch/recall-is-not-protection" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>recall-is-not-protection</a></h3><p>Reproducibility archive for “Recall Is Not Protection” (CompAuto 2026).</p><p class="lang"><span>Python</span>MIT licence</p></li>
       <li class="zen"><h3><a href="https://zenodo.org/search?q=creators.orcid%3A%220009-0007-8071-6971%22" target="_blank" rel="noopener"><svg class="i"><use href="#i-data"/></svg>All archives on Zenodo</a></h3><p>More than 50 data and code releases with DOIs, linked to my ORCID iD.</p><p class="lang">Zenodo · CERN</p></li>
     </ul>
   </section>
@@ -578,7 +610,7 @@ footer p { margin: 0; }
     <div class="two">
       <div class="card">
         <h3>Career Adda</h3>
-        <p>Free career and study talks, recorded at universities across Bangladesh: more than 70 educational institutions and 120 online sessions. The channel, active since 2013, also carries literature, psychology, philosophy and poetry recitation.</p>
+        <p>Free career and study talks at more than 70 educational institutions across Bangladesh, and in more than 120 online sessions. The channel, active since 2013, also carries literature, psychology, philosophy and poetry recitation.</p>
         <ul class="mini">
           <li><b>572K</b><span>subscribers</span></li>
           <li><b>2,329</b><span>videos</span></li>
