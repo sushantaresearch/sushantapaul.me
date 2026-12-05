@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sushanta Paul</title>
 <meta name="description" content="Sushanta Paul, Joint Commissioner of Customs (NBR, Bangladesh) and researcher. Papers, code and data on auditing AI in customs and financial-crime enforcement.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e5b52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sushanta">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="canonical" href="https://sushantapaul.me/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Sushanta Paul">
@@ -1241,5 +1246,10 @@ footer a:hover { color: var(--accent); }
 })();
 </script>
 
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+}
+</script>
 </body>
 </html>
