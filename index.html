@@ -146,7 +146,7 @@ h1 { font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.3rem); line-height: 1; 
 .portrait .chip .ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fbeed0; color: #85560a; font-size: 17px; flex: none; }
 
 /* stats */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); list-style: none; margin: 48px 0 0; padding: 0; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); list-style: none; margin: 48px 0 0; padding: 0; }
 .stats li { border-top: 1px solid var(--fg); padding: 14px 0 0; display: flex; flex-direction: column; gap: 2px; }
 .stats li::before { content: none; }
 .stats .n { font-weight: 400; font-size: clamp(2.6rem, 5.8vw, 3.8rem); line-height: 1.05; color: var(--fg); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
@@ -155,6 +155,7 @@ h1 { font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.3rem); line-height: 1; 
 .stats li:nth-child(2) { --c: var(--t-cus-ink); }
 .stats li:nth-child(3) { --c: var(--t-gov-ink); }
 .stats li:nth-child(4) { --c: var(--t-dat-ink); }
+.stats li:nth-child(5) { --c: var(--accent-ink); }
 
 /* sections */
 section { margin-top: clamp(80px, 11vw, 136px); }
@@ -677,6 +678,7 @@ footer a:hover { color: var(--accent); }
     <li><span class="n">7</span><span class="l">more papers accepted</span></li>
     <li><span class="n">17</span><span class="l">peer reviews in 2026</span></li>
     <li><span class="n">50+</span><span class="l">open data and code archives</span></li>
+    <li><span class="n">5</span><span class="l">citations on ResearchGate</span></li>
   </ul>
 
   <section id="research">
