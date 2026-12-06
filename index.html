@@ -146,6 +146,7 @@ h1 { font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.3rem); line-height: 1; 
 .quote { font-style: italic; font-weight: 300; font-size: clamp(1.4rem, 3vw, 1.95rem); line-height: 1.34; margin: 0 0 18px; max-width: 23em; text-wrap: balance; }
 .quote em { font-style: italic; font-weight: 400; color: var(--sun); background: linear-gradient(transparent 70%, rgba(242, 176, 76, 0.28) 70%); }
 .lede { font-size: 1.1rem; margin: 0 0 22px; max-width: 32em; text-wrap: pretty; color: color-mix(in srgb, var(--hero-fg) 88%, transparent); }
+.lede.lead-in { margin-bottom: 12px; color: var(--hero-fg); }
 .role { font-family: var(--sans); font-size: 15.5px; margin: 0 0 10px; color: var(--hero-mute); }
 .role b { font-weight: 600; color: var(--hero-fg); }
 .creds { display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; padding: 0; margin: 0 0 26px; font-family: var(--sans); font-size: 13.5px; color: var(--hero-mute); }
@@ -336,6 +337,7 @@ details.more[open] summary .open-t, details.more:not([open]) summary .close-t { 
 .roles { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
 .roles li { border: 1px solid var(--line); display: flex; gap: 12px; align-items: flex-start; background: var(--card); border-radius: 14px; padding: 13px 16px; font-size: 1rem; line-height: 1.45; box-shadow: var(--shadow); }
 .roles li svg { color: var(--accent); margin-top: 4px; }
+.roles .area { display: block; margin-bottom: 2px; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }
 .tl { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
 .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--rule)); border-radius: 2px; }
 .tl li { position: relative; padding: 0 0 20px; }
@@ -692,10 +694,11 @@ footer a:hover { color: var(--accent); }
 
   <div class="hero">
     <div>
-      <p class="eyebrow"><span class="dot"></span>Customs officer · Researcher · Writer</p>
+      <p class="eyebrow"><span class="dot"></span>Administrator · Facilitator · Researcher · Writer · Speaker</p>
       <h1>Sushanta Paul</h1>
       <p class="bn" lang="bn">সুশান্ত পাল</p>
       <p class="quote">Most work on algorithmic risk scoring is written from outside the agencies that deploy it. <em>Mine is not.</em></p>
+      <p class="lede lead-in">For fourteen years I have led customs, VAT and trade facilitation work at Bangladesh’s National Board of Revenue: heading divisions, managing people and training officers.</p>
       <p class="lede">I audit the machine learning used in customs and financial-crime enforcement, from inside a customs service. Three plain questions guide the work: who gets flagged, what gets missed, and can the decision be checked?</p>
       <p class="role"><b>Joint Commissioner of Customs</b> · National Board of Revenue, Bangladesh</p>
       <ul class="creds" aria-label="Credentials">
@@ -730,7 +733,7 @@ footer a:hover { color: var(--accent); }
     </div>
     <figure class="portrait">
       <span class="frame"><img src="photo.jpg" alt="Sushanta Paul speaking into a microphone" width="720" height="726" decoding="async" fetchpriority="high"></span>
-      <figcaption class="chip"><span><b>14 years</b>in customs and revenue</span></figcaption>
+      <figcaption class="chip"><span><b>14 years</b>leading customs, revenue and trade facilitation</span></figcaption>
     </figure>
   </div>
 
@@ -1139,15 +1142,15 @@ footer a:hover { color: var(--accent); }
     <div class="head">
       <p class="kicker"><svg class="i"><use href="#i-brief"/></svg>Career</p>
       <h2>Career and education</h2>
-      <p class="sec-note">Fourteen years in customs and revenue administration: valuation and tariff classification, post-clearance audit, risk profiling and cargo selectivity, trade facilitation, and enforcement against trade-based money laundering and customs fraud.</p>
+      <p class="sec-note">Fourteen years leading people and work across customs, VAT revenue and trade facilitation, from heading divisions and training officers to an ADB-financed modernisation project.</p>
     </div>
     <div class="careergrid">
     <ul class="roles">
-      <li><svg class="i"><use href="#i-dot"/></svg><span>Headed the Satkhira and Khagrachari VAT Divisions</span></li>
-      <li><svg class="i"><use href="#i-dot"/></svg><span>Led an assessment section at Custom House, Chattogram, and assessment groups at Custom House, Benapole</span></li>
-      <li><svg class="i"><use href="#i-dot"/></svg><span>Led a team at the Customs Intelligence and Investigation Directorate</span></li>
-      <li><svg class="i"><use href="#i-dot"/></svg><span>Additional Project Director, SASEC Integrated Trade Facilitation project (ADB-financed), NBR part</span></li>
-      <li><svg class="i"><use href="#i-dot"/></svg><span>Trainer at the Customs, Excise &amp; VAT Training Academy, Chattogram</span></li>
+      <li><svg class="i"><use href="#i-dot"/></svg><span><b class="area">Management</b>Additional Project Director, SASEC Integrated Trade Facilitation project (ADB-financed), NBR part. Earlier headed the Satkhira and Khagrachari VAT Divisions.</span></li>
+      <li><svg class="i"><use href="#i-dot"/></svg><span><b class="area">People and HR</b>Led the officers and staff of my divisions and teams, and handled staff postings, recruitment and discipline. Trainer at the Customs, Excise &amp; VAT Training Academy, Chattogram.</span></li>
+      <li><svg class="i"><use href="#i-dot"/></svg><span><b class="area">Revenue</b>VAT and customs revenue work, with audit in both, including post-clearance audit. Hands-on with VAT Online (iVAS) and ASYCUDA World.</span></li>
+      <li><svg class="i"><use href="#i-dot"/></svg><span><b class="area">Customs</b>Led an assessment section at Custom House, Chattogram, assessment groups at Custom House, Benapole, and a team at the Customs Intelligence and Investigation Directorate. Valuation, tariff classification, risk profiling and cargo selectivity.</span></li>
+      <li><svg class="i"><use href="#i-dot"/></svg><span><b class="area">Trade facilitation</b>Customs modernisation and trade facilitation, now full time on the SASEC project.</span></li>
     </ul>
     <ol class="tl">
       <li class="now"><span class="when">November 2024 to now</span><span class="what">Joint Commissioner of Customs</span><span class="where">National Board of Revenue, Bangladesh</span></li>
