@@ -99,8 +99,6 @@ svg.i { width: 1em; height: 1em; vertical-align: -0.14em; flex: none; }
 .top { position: sticky; top: 0; z-index: 10; background: var(--head-bg); -webkit-backdrop-filter: saturate(1.5) blur(12px); backdrop-filter: saturate(1.5) blur(12px); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top, 0px); transition: border-color .25s, transform .3s ease; }
 .top.scrolled { border-bottom-color: var(--rule); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 12px; font-family: var(--sans); font-size: 15px; }
-.mark { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--fg); text-decoration: none; white-space: nowrap; }
-.mark .mono { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--hero-bg); color: var(--sun); font-size: 14px; letter-spacing: 0.04em; font-family: var(--sans); font-weight: 600; }
 nav.main { display: flex; align-items: center; gap: 2px; }
 nav.main a { color: var(--fg); text-decoration: none; padding: 7px 12px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
 nav.main a:hover { background: var(--soft); }
@@ -114,7 +112,7 @@ nav.main a.on { background: var(--accent-soft); color: var(--accent-ink); }
 .menu-btn .x { display: none; }
 .top.open .menu-btn .bars { display: none; }
 .top.open .menu-btn .x { display: inline; }
-.top .tools { display: flex; align-items: center; gap: 8px; }
+.top .tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .get-app { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; background: var(--accent); color: var(--bg); border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; flex: none; white-space: nowrap; }
 .get-app:hover { filter: brightness(1.08); }
 .get-app[hidden], .nav-app[hidden] { display: none !important; }
@@ -132,7 +130,7 @@ nav.main .nav-app { display: none; }
   .appbar-x { display: grid; place-items: center; width: 34px; height: 38px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; flex: none; border-radius: 50%; }
 }
 @media (max-width: 800px) and (min-width: 641px) { .get-app { width: 38px; padding: 0; } .get-app span { display: none; } }
-@media (max-width: 350px) { .top .wrap { column-gap: 10px; } .top .tools { gap: 6px; } .top .tools .get-app, .top .tools .theme, .top .tools .menu-btn { width: 40px; height: 40px; } .top .mark { font-size: 17px; gap: 8px; } }
+@media (max-width: 350px) { .top .wrap { column-gap: 10px; } .top .tools { gap: 6px; } .top .tools .get-app, .top .tools .theme, .top .tools .menu-btn { width: 40px; height: 40px; } }
 
 /* hero */
 .hero { position: relative; overflow: hidden; margin-top: 10px; border-radius: 36px; padding: clamp(28px, 5.5vw, 72px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(28px, 5vw, 64px); align-items: center; color: var(--hero-fg); --accent: var(--sun); --accent-ink: var(--sun);
@@ -426,8 +424,6 @@ footer a:hover { color: var(--accent); }
   .top .wrap { position: relative; padding-block: 8px; }
   .top.hide { transform: translateY(-110%); }
   .menu-btn { display: inline-grid; }
-  .mark { font-size: 19px; }
-  .mark .mono { width: 30px; height: 30px; font-size: 12.5px; }
   .theme { width: 40px; height: 40px; font-size: 17px; }
   nav.main { position: absolute; left: 0; right: 0; top: calc(100% + 4px); display: none; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px; background: var(--card); border: 1px solid var(--rule); border-radius: 20px; box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.35); }
   .top.open nav.main { display: flex; animation: drop .2s ease both; }
@@ -521,7 +517,6 @@ footer a:hover { color: var(--accent); }
   footer { flex-direction: column; gap: 4px; font-size: 12.5px; padding-bottom: 72px; }
   .totop { width: 44px; height: 44px; bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
   /* bigger touch targets (44px where it matters) and readable small text */
-  .mark { min-height: 44px; }
   .theme, .menu-btn { width: 44px; height: 44px; }
   .ids { gap: 8px; }
   .ids a { padding: 9px 14px; min-height: 42px; }
@@ -564,7 +559,6 @@ footer a:hover { color: var(--accent); }
 }
 @media (pointer: coarse) {
   /* touch screens of any size (tablets, phones held sideways): finger-sized targets */
-  .mark { min-height: 44px; }
   .theme, .menu-btn { width: 44px; height: 44px; }
   nav.main a { min-height: 44px; display: inline-flex; align-items: center; }
   .ids a { min-height: 42px; padding-inline: 14px; }
@@ -666,7 +660,6 @@ footer a:hover { color: var(--accent); }
 
 <header class="top gut" id="top-bar">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="mono" aria-hidden="true">SP</span>Sushanta Paul</a>
     <nav class="main" id="main-nav" aria-label="Main">
       <a href="#research">Research</a>
       <a href="#news" class="opt">News</a>
