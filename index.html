@@ -174,13 +174,27 @@ h1 { font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.3rem); line-height: 1; 
 .stats li::before { content: none; }
 .stats .n { font-weight: 400; font-size: clamp(2.6rem, 5.8vw, 3.8rem); line-height: 1.05; color: var(--fg); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
 .stats .l { font-family: var(--sans); font-size: 15px; color: var(--muted); line-height: 1.4; }
-.appget { font-family: var(--sans); font-size: 15px; margin: 22px 0 0; color: var(--muted); }
+.appget { font-family: var(--sans); font-size: 15px; margin: 34px 0 0; color: var(--muted); }
+.appget [hidden] { display: none !important; }
+.appget-head { margin: 0 0 12px; line-height: 1.4; }
+.appget-head b { color: var(--fg); font-weight: 600; font-size: 17px; margin-right: 8px; }
+.appget-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 780px; }
+.appget.on-phone #app-phone { order: -1; }
+.appcard { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 18px; }
+.appcard-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.appcard-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 21px; flex: none; }
+.appcard h3 { margin: 0; font-family: var(--sans); font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--fg); letter-spacing: 0; }
+.appcard-for { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--muted); }
 .appget .appget-btn { font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 10px 18px; }
 .appget .appget-btn:hover { filter: brightness(1.08); }
 .appget .appget-btn[disabled] { cursor: default; opacity: 0.75; filter: none; }
-.appget .appget-note { display: block; margin-top: 8px; }
-.appget .appget-help { margin: 10px 0 0; padding: 12px 14px; max-width: 46ch; background: var(--accent-soft); color: var(--fg); border-radius: 12px; line-height: 1.45; }
-.appget .appget-apk { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.appcard-note { margin: 10px 0 0; font-size: 14px; line-height: 1.45; }
+.appget .appget-help { margin: 10px 0 0; padding: 12px 14px; max-width: 46ch; background: var(--accent-soft); color: var(--fg); border-radius: 12px; line-height: 1.45; font-size: 14.5px; }
+.appcard-qr { display: flex; align-items: center; gap: 14px; font-size: 14px; line-height: 1.45; color: var(--fg); }
+.appcard-qr .qr-box { display: block; flex: none; width: 112px; height: 112px; padding: 6px; background: #fff; border-radius: 12px; border: 1px solid var(--rule); box-sizing: border-box; }
+.appcard-qr svg { display: block; width: 100%; height: 100%; }
+.appget .appget-apk { display: inline-block; margin-top: 10px; font-size: 13.5px; color: var(--accent-ink); }
+@media (max-width: 640px) { .appget-cards { grid-template-columns: minmax(0, 1fr); } }
 .stats li:nth-child(1) { --c: var(--t-aml-ink); }
 .stats li:nth-child(2) { --c: var(--t-cus-ink); }
 .stats li:nth-child(3) { --c: var(--t-gov-ink); }
@@ -615,6 +629,7 @@ footer a:hover { color: var(--accent); }
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.3h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -720,10 +735,23 @@ footer a:hover { color: var(--accent); }
     <li><span class="n">5</span><span class="l">citations on ResearchGate</span></li>
   </ul>
   <div class="appget" id="appget">
-    <button type="button" class="appget-btn" id="appget-btn">Install the app</button>
-    <span class="appget-note">Free. Installs through your browser, not as a downloaded file, and then opens from its own icon like any app. Works on Android, iPhone and computers.</span>
-    <p class="appget-help" id="appget-help" role="status" hidden></p>
-    <a class="appget-apk" href="sushanta-paul.apk" download>Or download the Android app file (APK)</a>
+    <p class="appget-head"><b>Get the app</b>Free, for your computer and your mobile phone.</p>
+    <div class="appget-cards">
+      <div class="appcard" id="app-pc">
+        <div class="appcard-top"><span class="appcard-ico" aria-hidden="true"><svg class="i"><use href="#i-pc"/></svg></span><h3>For computer<span class="appcard-for">Windows, Mac and Linux</span></h3></div>
+        <button type="button" class="appget-btn" id="appget-pc">Install on this computer</button>
+        <p class="appcard-note" id="note-pc">Opens in its own window from your Start menu, taskbar or Dock.</p>
+        <p class="appget-help" id="help-pc" role="status" hidden></p>
+      </div>
+      <div class="appcard" id="app-phone">
+        <div class="appcard-top"><span class="appcard-ico" aria-hidden="true"><svg class="i"><use href="#i-phone"/></svg></span><h3>For mobile phone<span class="appcard-for">Android and iPhone</span></h3></div>
+        <button type="button" class="appget-btn" id="appget-phone">Install on this phone</button>
+        <div class="appcard-qr" id="qr-phone" hidden><span class="qr-box"><svg role="img" viewBox="0 0 33 33" class="segno"><title>QR code: sushantapaul.me</title><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#0f1d1a" d="M2 2.5h7m1 0h4m3 0h1m3 0h1m2 0h7m-29 1h1m5 0h1m1 0h5m6 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h3m3 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m5 0h3m1 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m3 0h1m2 0h1m1 0h2m-20 1h2m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h5m-29 1h4m1 0h1m1 0h7m1 0h2m3 0h3m2 0h1m2 0h1m-29 1h3m1 0h5m3 0h1m1 0h2m2 0h1m4 0h6m-29 1h2m1 0h1m3 0h4m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h1m-28 1h4m1 0h3m2 0h1m3 0h1m1 0h2m4 0h2m1 0h1m-26 1h2m1 0h1m1 0h1m3 0h1m5 0h1m1 0h1m2 0h4m3 0h2m-29 1h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m3 0h3m2 0h3m-27 1h2m1 0h1m3 0h1m6 0h3m4 0h1m3 0h1m-27 1h6m1 0h3m1 0h2m2 0h2m2 0h1m1 0h1m2 0h1m2 0h1m-28 1h1m3 0h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h3m4 0h2m-29 1h1m1 0h6m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h4m-28 1h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h2m3 0h1m1 0h1m3 0h1m-29 1h1m3 0h1m1 0h2m2 0h1m2 0h1m2 0h2m2 0h5m2 0h1m-20 1h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m3 0h1m-29 1h7m1 0h1m1 0h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h3m-29 1h1m5 0h1m2 0h1m5 0h4m1 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m5 0h2m2 0h6m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h4m1 0h2m1 0h2m1 0h1m1 0h1m-28 1h7m2 0h1m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m2 0h2"/></svg></span><span>Scan with your phone's camera, then tap Install on this phone.</span></div>
+        <p class="appcard-note" id="note-phone">Sits on your home screen and opens like any other app.</p>
+        <p class="appget-help" id="help-phone" role="status" hidden></p>
+        <a class="appget-apk" id="apk-link" href="sushanta-paul.apk" download>Android app file (APK)</a>
+      </div>
+    </div>
   </div>
 
   <section id="research">
@@ -1305,48 +1333,79 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 (function () {
   var box = document.getElementById("appget");
   if (!box) return;
-  var btn = document.getElementById("appget-btn");
-  var help = document.getElementById("appget-help");
-  var note = box.querySelector(".appget-note");
-  var headBtn = document.getElementById("get-app");
-  var navItem = document.getElementById("nav-app");
-  var strip = document.getElementById("appbar");
-  var stripGo = document.getElementById("appbar-go");
-  var stripX = document.getElementById("appbar-x");
+  function $(id) { return document.getElementById(id); }
+  var headBtn = $("get-app");
+  var navItem = $("nav-app");
+  var strip = $("appbar");
+  var stripGo = $("appbar-go");
+  var stripX = $("appbar-x");
   var KEY = "sp-appbar-closed";
   function stripClosed() {
     try { var t = Number(localStorage.getItem(KEY) || 0); return t && Date.now() - t < 30 * 864e5; } catch (e) { return false; }
   }
   var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/.test(ua);
+  var onPhone = isIOS || isAndroid || /Mobi/.test(ua);
+  var isTablet = (isIOS && !/iPhone|iPod/.test(ua)) || (isAndroid && !/Mobile/.test(ua));
+  var pc = { card: $("app-pc"), btn: $("appget-pc"), note: $("note-pc"), help: $("help-pc") };
+  var ph = { card: $("app-phone"), btn: $("appget-phone"), note: $("note-phone"), help: $("help-phone") };
+  var here = onPhone ? ph : pc;
+  var device = onPhone ? (isTablet ? "tablet" : "phone") : "computer";
   // Hide the install offer only inside this site's own app (the installed web app or the me.sushantapaul.app APK).
   var inApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || document.referrer.indexOf("android-app://me.sushantapaul.app") === 0;
   if (inApp) { box.hidden = true; return; }
+  box.classList.add(onPhone ? "on-phone" : "on-pc");
   if (headBtn) headBtn.hidden = false;
   if (navItem) navItem.hidden = false;
   if (strip && !stripClosed()) strip.hidden = false;
+  if (isIOS) $("apk-link").hidden = true;
+  if (isTablet) ph.btn.textContent = "Install on this tablet";
+  var LINK = "https://sushantapaul.me/";
+  var AFTER = "Open it on your computer in Edge or Chrome, then click Install app at the top of the page.";
+  if (onPhone) {
+    // The computer card on a phone: send the link to the computer.
+    pc.btn.textContent = "Send the link to my computer";
+    pc.note.textContent = "Then open it on your computer and click Install app.";
+    pc.btn.addEventListener("click", function () {
+      function say(t) { pc.help.textContent = t; pc.help.hidden = false; }
+      function copy() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(LINK).then(function () { say("Link copied: sushantapaul.me. " + AFTER); },
+            function () { say("The link is sushantapaul.me. " + AFTER); });
+        } else { say("The link is sushantapaul.me. " + AFTER); }
+      }
+      if (navigator.share) {
+        navigator.share({ title: "Sushanta Paul", url: LINK }).then(function () { say("Sent. " + AFTER); }, copy);
+      } else { copy(); }
+    });
+  } else {
+    // The phone card on a computer: a QR code to open this page on the phone.
+    ph.btn.hidden = true;
+    $("qr-phone").hidden = false;
+  }
   var START = "https://sushantapaul.me/?source=pwa";
   var mode = "install";
   var prompt = null;
   function show(text) {
-    help.textContent = text;
-    help.hidden = false;
+    here.help.textContent = text;
+    here.help.hidden = false;
   }
   function showAtBox(text) {
     show(text);
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    here.card.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   function setOpen(kind) {
     mode = kind;
-    btn.textContent = "Open the app";
-    btn.disabled = false;
-    note.textContent = "The app is installed on this device.";
+    here.btn.textContent = "Open the app";
+    here.btn.disabled = false;
+    here.note.textContent = "The app is installed on this " + device + ".";
     if (headBtn) { headBtn.querySelector("span").textContent = "Open app"; headBtn.setAttribute("aria-label", "Open the app"); }
     if (navItem) navItem.querySelector("span").textContent = "Open the app";
     if (stripGo) stripGo.textContent = "Open";
   }
   function installSteps() {
-    if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    if (isIOS) {
       return "On iPhone or iPad: open this page in Safari, tap the Share button, then Add to Home Screen.";
     }
     if (/SamsungBrowser/.test(ua)) {
@@ -1355,11 +1414,23 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     if (isAndroid) {
       return "Open this page in Chrome. If you are inside another app's browser, tap the three dots and choose Open in Chrome. Then tap the three dots in Chrome and choose Install app (or Add to Home screen, then Install).";
     }
-    return "In Chrome or Edge, click the install icon at the right end of the address bar. In Safari on a Mac, choose File, then Add to Dock.";
+    if (/Firefox\//.test(ua)) {
+      return "To install, open sushantapaul.me in Edge or Chrome, then click Install on this computer.";
+    }
+    if (/Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua)) {
+      return "In Safari on a Mac, choose File, then Add to Dock.";
+    }
+    if (/Edg\//.test(ua)) {
+      return "Click the install icon at the right end of the address bar. Or open the menu (three dots), choose Apps, then Install.";
+    }
+    return "Click the install icon at the right end of the address bar. Or open the menu (three dots), choose Cast, save and share, then Install.";
   }
   function openSteps() {
     if (isAndroid) {
       return "Tap the Sushanta Paul icon on your home screen or in your app list. In Chrome you can also tap the three dots, then Open Sushanta Paul.";
+    }
+    if (isIOS) {
+      return "Tap the Sushanta Paul icon on your home screen.";
     }
     return "Open Sushanta Paul from your Start menu, Dock or app list, or click Open in app at the right end of the address bar.";
   }
@@ -1368,7 +1439,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("appinstalled", function () {
     prompt = null;
     setOpen("web");
-    show(isAndroid
+    show(onPhone
       ? "Installed. The Sushanta Paul icon appears on your home screen and in your app list within a few seconds. Tap it to open the app."
       : "Installed. " + openSteps());
   });
@@ -1398,7 +1469,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }
     say(installSteps());
   }
-  btn.addEventListener("click", function () { act(true); });
+  here.btn.addEventListener("click", function () { act(true); });
   if (headBtn) headBtn.addEventListener("click", function () { act(false); });
   if (navItem) navItem.addEventListener("click", function (e) { e.preventDefault(); act(false); });
   if (stripGo) stripGo.addEventListener("click", function () { act(false); });
