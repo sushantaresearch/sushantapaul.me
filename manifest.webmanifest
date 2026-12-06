@@ -1,7 +1,9 @@
 {
+  "id": "/?source=pwa",
   "name": "Sushanta Paul",
   "short_name": "Sushanta",
-  "description": "Papers, code, data and writing by Sushanta Paul.",
+  "description": "Papers, code, data and writing by Sushanta Paul: auditing the machine learning used in customs and financial-crime enforcement, from inside a customs service.",
+  "lang": "en",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -11,5 +13,16 @@
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
     {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+  ],
+  "screenshots": [
+    {"src": "screenshots/phone-1-home.jpg", "sizes": "720x1280", "type": "image/jpeg", "form_factor": "narrow", "label": "Home: who I am and what I work on"},
+    {"src": "screenshots/phone-2-research.jpg", "sizes": "720x1280", "type": "image/jpeg", "form_factor": "narrow", "label": "Five lines of research"},
+    {"src": "screenshots/phone-3-papers.jpg", "sizes": "720x1280", "type": "image/jpeg", "form_factor": "narrow", "label": "Published and accepted papers"},
+    {"src": "screenshots/desktop-1-home.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Home page on a computer"}
+  ],
+  "related_applications": [
+    {"platform": "webapp", "url": "https://sushantapaul.me/manifest.webmanifest"},
+    {"platform": "play", "id": "me.sushantapaul.app"}
+  ],
+  "prefer_related_applications": false
 }
