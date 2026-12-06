@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://sushantapaul.me/">
 <meta property="og:image" content="https://sushantapaul.me/photo.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231e5b52'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23faf9f6' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='%231e5b52'/%3E%3Ctext%20x='32'%20y='42'%20font-family='Georgia,serif'%20font-size='28'%20fill='%23faf9f6'%20text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Work+Sans:wght@400;500;600&display=swap">
@@ -176,7 +176,7 @@ h1 { font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.3rem); line-height: 1; 
 .stats .l { font-family: var(--sans); font-size: 15px; color: var(--muted); line-height: 1.4; }
 .appget { font-family: var(--sans); font-size: 15px; margin: 34px 0 0; color: var(--muted); }
 .appget [hidden] { display: none !important; }
-.appget-head { margin: 0 0 12px; line-height: 1.4; }
+.appget h2.appget-head { margin: 0 0 12px; font-family: var(--sans); font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--muted); text-wrap: wrap; }
 .appget-head b { color: var(--fg); font-weight: 600; font-size: 17px; margin-right: 8px; }
 .appget-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 780px; }
 .appget.on-phone #app-phone { order: -1; }
@@ -241,8 +241,8 @@ details.more[open] summary .open-t, details.more:not([open]) summary .close-t { 
 .tile .top-row { display: flex; align-items: center; justify-content: space-between; }
 .tile .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--tb); color: var(--ti); font-size: 22px; }
 .tile .n { font-weight: 300; font-size: 2.4rem; line-height: 1; color: var(--ti); }
-.tile h3 { margin: 4px 0 0; font-size: 1.28rem; font-weight: 500; line-height: 1.25; }
-.tile p { margin: 0; font-family: var(--sans); font-size: 15px; color: var(--muted); line-height: 1.5; }
+.tile .tt { display: block; margin: 4px 0 0; font-size: 1.28rem; font-weight: 500; line-height: 1.25; }
+.tile .td { display: block; margin: 0; font-family: var(--sans); font-size: 15px; color: var(--muted); line-height: 1.5; }
 .tile .go { margin-top: auto; font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ti); display: inline-flex; align-items: center; gap: 6px; }
 .t-aml { --tb: var(--t-aml); --ti: var(--t-aml-ink); }
 .t-cus { --tb: var(--t-cus); --ti: var(--t-cus-ink); }
@@ -251,7 +251,7 @@ details.more[open] summary .open-t, details.more:not([open]) summary .close-t { 
 .t-dat { --tb: var(--t-dat); --ti: var(--t-dat-ink); }
 .t-all { --tb: rgba(242, 176, 76, 0.18); --ti: var(--sun); }
 .tile.t-all button { background: var(--hero-bg); color: var(--hero-fg); border-color: var(--hero-bg); }
-.tile.t-all p { color: var(--hero-mute); }
+.tile.t-all .td { color: var(--hero-mute); }
 
 /* papers */
 .filterbar { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 22px; padding: 10px 0; font-family: var(--sans); font-size: 14px; background: var(--bg); box-shadow: 0 10px 14px -12px color-mix(in srgb, var(--bg) 100%, transparent); }
@@ -460,8 +460,8 @@ footer a:hover { color: var(--accent); }
   .tile button { padding: 14px 14px 16px; gap: 8px; }
   .tile .ico { width: 36px; height: 36px; border-radius: 11px; font-size: 18px; }
   .tile .n { font-size: 2rem; }
-  .tile h3 { font-size: 1.05rem; }
-  .tile p, .tile .go { display: none; }
+  .tile .tt { font-size: 1.05rem; }
+  .tile .td, .tile .go { display: none; }
   /* events: two by two */
   .events { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .events li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; align-items: start; }
@@ -665,7 +665,7 @@ footer a:hover { color: var(--accent); }
       <a href="#appget" class="nav-app" id="nav-app" hidden><span>Install the app</span><svg class="i"><use href="#i-dl"/></svg></a>
     </nav>
     <div class="tools">
-      <button class="get-app" id="get-app" type="button" aria-label="Install the app" hidden><svg class="i"><use href="#i-dl"/></svg><span>Install app</span></button>
+      <button class="get-app" id="get-app" type="button" aria-label="Install app" hidden><svg class="i"><use href="#i-dl"/></svg><span>Install app</span></button>
       <button class="theme" id="theme" type="button" aria-label="Switch to dark theme"><svg class="i sun"><use href="#i-moon"/></svg><svg class="i moon"><use href="#i-sun"/></svg></button>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><svg class="i bars"><use href="#i-menu"/></svg><svg class="i x"><use href="#i-x"/></svg></button>
     </div>
@@ -735,7 +735,7 @@ footer a:hover { color: var(--accent); }
     <li><span class="n">5</span><span class="l">citations on ResearchGate</span></li>
   </ul>
   <div class="appget" id="appget">
-    <p class="appget-head"><b>Get the app</b>Free, for your computer and your mobile phone.</p>
+    <h2 class="appget-head"><b>Get the app</b>Free, for your computer and your mobile phone.</h2>
     <div class="appget-cards">
       <div class="appcard" id="app-pc">
         <div class="appcard-top"><span class="appcard-ico" aria-hidden="true"><svg class="i"><use href="#i-pc"/></svg></span><h3>For computer<span class="appcard-for">Windows, Mac and Linux</span></h3></div>
@@ -761,12 +761,12 @@ footer a:hover { color: var(--accent); }
       <p class="sec-note">Five lines of work, one question: can a screening, scoring or answering system be checked and trusted? Tap a topic to see its papers.</p>
     </div>
     <ul class="tiles">
-      <li class="tile t-aml"><button type="button" data-topic="aml"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><span class="n">3</span></span><h3>Money laundering and trade screening</h3><p>Risk screening for trade-based money laundering, and who bears the false alarms.</p><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
-      <li class="tile t-cus"><button type="button" data-topic="customs"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-box"/></svg></span><span class="n">5</span></span><h3>Customs revenue and audit targeting</h3><p>Choosing what to audit when capacity is scarce and past labels are biased.</p><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
-      <li class="tile t-gov"><button type="button" data-topic="gov"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-scale"/></svg></span><span class="n">5</span></span><h3>AI governance</h3><p>Oversight of AI in critical infrastructure, and in states that cannot yet audit a model.</p><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
-      <li class="tile t-rag"><button type="button" data-topic="rag"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><span class="n">5</span></span><h3>Retrieval and language models</h3><p>Noisy retrieval, hallucination, and legal question answering in Bengali and English.</p><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
-      <li class="tile t-dat"><button type="button" data-topic="data"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-data"/></svg></span><span class="n">2</span></span><h3>Open data and reproducibility</h3><p>Datasets, code and archives that let others check the work.</p><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
-      <li class="tile t-all"><button type="button" data-topic="all"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-grid"/></svg></span><span class="n">20</span></span><h3>Everything</h3><p>Published and accepted papers, the preprint and the dataset in one list.</p><span class="go">See all<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
+      <li class="tile t-aml"><button type="button" data-topic="aml"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><span class="n">3</span></span><span class="tt">Money laundering and trade screening</span><span class="td">Risk screening for trade-based money laundering, and who bears the false alarms.</span><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
+      <li class="tile t-cus"><button type="button" data-topic="customs"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-box"/></svg></span><span class="n">5</span></span><span class="tt">Customs revenue and audit targeting</span><span class="td">Choosing what to audit when capacity is scarce and past labels are biased.</span><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
+      <li class="tile t-gov"><button type="button" data-topic="gov"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-scale"/></svg></span><span class="n">5</span></span><span class="tt">AI governance</span><span class="td">Oversight of AI in critical infrastructure, and in states that cannot yet audit a model.</span><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
+      <li class="tile t-rag"><button type="button" data-topic="rag"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><span class="n">5</span></span><span class="tt">Retrieval and language models</span><span class="td">Noisy retrieval, hallucination, and legal question answering in Bengali and English.</span><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
+      <li class="tile t-dat"><button type="button" data-topic="data"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-data"/></svg></span><span class="n">2</span></span><span class="tt">Open data and reproducibility</span><span class="td">Datasets, code and archives that let others check the work.</span><span class="go">See papers<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
+      <li class="tile t-all"><button type="button" data-topic="all"><span class="top-row"><span class="ico"><svg class="i"><use href="#i-grid"/></svg></span><span class="n">20</span></span><span class="tt">Everything</span><span class="td">Published and accepted papers, the preprint and the dataset in one list.</span><span class="go">See all<svg class="i"><use href="#i-arrow"/></svg></span></button></li>
     </ul>
   </section>
 
@@ -1400,7 +1400,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     here.btn.textContent = "Open the app";
     here.btn.disabled = false;
     here.note.textContent = "The app is installed on this " + device + ".";
-    if (headBtn) { headBtn.querySelector("span").textContent = "Open app"; headBtn.setAttribute("aria-label", "Open the app"); }
+    if (headBtn) { headBtn.querySelector("span").textContent = "Open app"; headBtn.setAttribute("aria-label", "Open app"); }
     if (navItem) navItem.querySelector("span").textContent = "Open the app";
     if (stripGo) stripGo.textContent = "Open";
   }
