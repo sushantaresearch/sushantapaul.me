@@ -157,8 +157,12 @@ h1 { font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.3rem); line-height: 1; 
 .stats .n { font-weight: 400; font-size: clamp(2.6rem, 5.8vw, 3.8rem); line-height: 1.05; color: var(--fg); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
 .stats .l { font-family: var(--sans); font-size: 15px; color: var(--muted); line-height: 1.4; }
 .appget { font-family: var(--sans); font-size: 15px; margin: 22px 0 0; color: var(--muted); }
-.appget a { color: var(--accent-ink); font-weight: 600; }
-.appget span { display: block; margin-top: 2px; }
+.appget .appget-btn { font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 10px 18px; }
+.appget .appget-btn:hover { filter: brightness(1.08); }
+.appget .appget-btn[disabled] { cursor: default; opacity: 0.75; filter: none; }
+.appget .appget-note { display: block; margin-top: 8px; }
+.appget .appget-help { margin: 10px 0 0; padding: 12px 14px; max-width: 46ch; background: var(--accent-soft); color: var(--fg); border-radius: 12px; line-height: 1.45; }
+.appget .appget-apk { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); }
 .stats li:nth-child(1) { --c: var(--t-aml-ink); }
 .stats li:nth-child(2) { --c: var(--t-cus-ink); }
 .stats li:nth-child(3) { --c: var(--t-gov-ink); }
@@ -688,7 +692,12 @@ footer a:hover { color: var(--accent); }
     <li><span class="n">50+</span><span class="l">open data and code archives</span></li>
     <li><span class="n">5</span><span class="l">citations on ResearchGate</span></li>
   </ul>
-  <p class="appget"><a href="sushanta-paul.apk" download>Download the Android app</a> <span>Runs this site as its own app on Android phones.</span></p>
+  <div class="appget" id="appget">
+    <button type="button" class="appget-btn" id="appget-btn">Install the app</button>
+    <span class="appget-note">Free. Installs through your browser, not as a downloaded file. Works on Android, iPhone and computers.</span>
+    <p class="appget-help" id="appget-help" role="status" hidden></p>
+    <a class="appget-apk" href="sushanta-paul.apk" download>Or download the APK file (some phones block it)</a>
+  </div>
 
   <section id="research">
     <div class="head">
@@ -1254,6 +1263,44 @@ footer a:hover { color: var(--accent); }
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
 }
+</script>
+<script>
+(function () {
+  var box = document.getElementById("appget");
+  if (!box) return;
+  var btn = document.getElementById("appget-btn");
+  var help = document.getElementById("appget-help");
+  var installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (installed) { box.hidden = true; return; }
+  var prompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); prompt = e; });
+  window.addEventListener("appinstalled", function () {
+    prompt = null; btn.textContent = "App installed"; btn.disabled = true; help.hidden = true;
+  });
+  function steps() {
+    var ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+      return "On iPhone or iPad: open this page in Safari, tap the Share button, then Add to Home Screen.";
+    }
+    if (/SamsungBrowser/.test(ua)) {
+      return "In Samsung Internet: tap the menu (three lines), then Add page to, then Home screen.";
+    }
+    if (/Android/.test(ua)) {
+      return "Open this page in Chrome. If you are inside another app's browser, tap the three dots and choose Open in Chrome. Then tap the three dots in Chrome and choose Install app (or Add to Home screen, then Install).";
+    }
+    return "In Chrome or Edge, click the install icon at the right end of the address bar. In Safari on a Mac, choose File, then Add to Dock.";
+  }
+  btn.addEventListener("click", function () {
+    if (prompt) {
+      var p = prompt; prompt = null;
+      p.prompt();
+      p.userChoice.then(function (c) { if (c && c.outcome !== "accepted") { help.textContent = steps(); help.hidden = false; } });
+      return;
+    }
+    help.textContent = steps();
+    help.hidden = false;
+  });
+})();
 </script>
 </body>
 </html>
