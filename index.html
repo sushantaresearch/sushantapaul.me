@@ -1303,7 +1303,8 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }
     return "Open Sushanta Paul from your Start menu, Dock or app list, or click Open in app at the right end of the address bar.";
   }
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); prompt = e; });
+  // Keep the event for the button, but never call preventDefault(): that hides the browser's own install bar and icon.
+  window.addEventListener("beforeinstallprompt", function (e) { prompt = e; });
   window.addEventListener("appinstalled", function () {
     prompt = null;
     setOpen("web");
@@ -1325,9 +1326,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }
     if (mode === "web") { show(openSteps()); return; }
     if (prompt) {
-      var p = prompt; prompt = null;
-      p.prompt();
-      p.userChoice.then(function (c) { if (c && c.outcome !== "accepted") show(installSteps()); });
+      var p = prompt, r;
+      prompt = null;
+      try { r = p.prompt(); } catch (err) { show(installSteps()); return; }
+      Promise.resolve(r)
+        .then(function () { return p.userChoice; })
+        .then(function (c) { if (c && c.outcome !== "accepted") show(installSteps()); })
+        .catch(function () { show(installSteps()); });
       return;
     }
     show(installSteps());
