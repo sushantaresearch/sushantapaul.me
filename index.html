@@ -111,6 +111,24 @@ nav.main a.on { background: var(--accent-soft); color: var(--accent-ink); }
 .top.open .menu-btn .bars { display: none; }
 .top.open .menu-btn .x { display: inline; }
 .top .tools { display: flex; align-items: center; gap: 8px; }
+.get-app { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; background: var(--accent); color: var(--bg); border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; flex: none; white-space: nowrap; }
+.get-app:hover { filter: brightness(1.08); }
+.get-app[hidden], .nav-app[hidden] { display: none !important; }
+nav.main .nav-app { display: none; }
+@media (max-width: 640px) { nav.main .nav-app { display: flex; color: var(--accent-ink); font-weight: 600; } }
+@media (max-width: 460px) { .get-app { width: 44px; height: 44px; padding: 0; } .get-app span { display: none; } }
+.appbar { display: none; }
+@media (max-width: 640px) {
+  .appbar:not([hidden]) { display: flex; align-items: center; gap: 8px; margin: 10px 0 12px; padding: 10px 4px 10px 10px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; font-family: var(--sans); }
+  .appbar-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #1e5b52; color: #f4f2ea; font-family: var(--serif); font-size: 15px; flex: none; }
+  .appbar-t { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+  .appbar-t b { font-size: 14.5px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+  .appbar-t span { font-size: 12.5px; color: var(--muted); }
+  .appbar-go { font: inherit; font-size: 14px; font-weight: 600; height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--accent); color: var(--bg); cursor: pointer; flex: none; }
+  .appbar-x { display: grid; place-items: center; width: 34px; height: 38px; border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; flex: none; border-radius: 50%; }
+}
+@media (max-width: 800px) and (min-width: 641px) { .get-app { width: 38px; padding: 0; } .get-app span { display: none; } }
+@media (max-width: 350px) { .top .wrap { column-gap: 10px; } .top .tools { gap: 6px; } .top .tools .get-app, .top .tools .theme, .top .tools .menu-btn { width: 40px; height: 40px; } .top .mark { font-size: 17px; gap: 8px; } }
 
 /* hero */
 .hero { position: relative; overflow: hidden; margin-top: 10px; border-radius: 36px; padding: clamp(28px, 5.5vw, 72px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(28px, 5vw, 64px); align-items: center; color: var(--hero-fg); --accent: var(--sun); --accent-ink: var(--sun);
@@ -596,7 +614,7 @@ footer a:hover { color: var(--accent); }
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -629,8 +647,10 @@ footer a:hover { color: var(--accent); }
       <a href="#career">Career</a>
       <a href="#talks" class="opt">Talks</a>
       <a href="#contact">Contact</a>
+      <a href="#appget" class="nav-app" id="nav-app" hidden><span>Install the app</span><svg class="i"><use href="#i-dl"/></svg></a>
     </nav>
     <div class="tools">
+      <button class="get-app" id="get-app" type="button" aria-label="Install the app" hidden><svg class="i"><use href="#i-dl"/></svg><span>Install app</span></button>
       <button class="theme" id="theme" type="button" aria-label="Switch to dark theme"><svg class="i sun"><use href="#i-moon"/></svg><svg class="i moon"><use href="#i-sun"/></svg></button>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><svg class="i bars"><use href="#i-menu"/></svg><svg class="i x"><use href="#i-x"/></svg></button>
     </div>
@@ -639,6 +659,13 @@ footer a:hover { color: var(--accent); }
 
 <main id="main" class="gut">
 <div class="wrap" id="top">
+
+  <div class="appbar" id="appbar" hidden>
+    <span class="appbar-ico" aria-hidden="true">SP</span>
+    <span class="appbar-t"><b>Sushanta Paul app</b><span>Free · on your home screen</span></span>
+    <button type="button" class="appbar-go" id="appbar-go">Install</button>
+    <button type="button" class="appbar-x" id="appbar-x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
 
   <div class="hero">
     <div>
@@ -1281,19 +1308,42 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   var btn = document.getElementById("appget-btn");
   var help = document.getElementById("appget-help");
   var note = box.querySelector(".appget-note");
+  var headBtn = document.getElementById("get-app");
+  var navItem = document.getElementById("nav-app");
+  var strip = document.getElementById("appbar");
+  var stripGo = document.getElementById("appbar-go");
+  var stripX = document.getElementById("appbar-x");
+  var KEY = "sp-appbar-closed";
+  function stripClosed() {
+    try { var t = Number(localStorage.getItem(KEY) || 0); return t && Date.now() - t < 30 * 864e5; } catch (e) { return false; }
+  }
   var ua = navigator.userAgent;
   var isAndroid = /Android/.test(ua);
-  var inApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || document.referrer.indexOf("android-app://") === 0;
+  // Hide the install offer only inside this site's own app (the installed web app or the me.sushantapaul.app APK).
+  var inApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || document.referrer.indexOf("android-app://me.sushantapaul.app") === 0;
   if (inApp) { box.hidden = true; return; }
+  if (headBtn) headBtn.hidden = false;
+  if (navItem) navItem.hidden = false;
+  if (strip && !stripClosed()) strip.hidden = false;
   var START = "https://sushantapaul.me/?source=pwa";
   var mode = "install";
   var prompt = null;
-  function show(text) { help.textContent = text; help.hidden = false; }
+  function show(text) {
+    help.textContent = text;
+    help.hidden = false;
+  }
+  function showAtBox(text) {
+    show(text);
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
   function setOpen(kind) {
     mode = kind;
     btn.textContent = "Open the app";
     btn.disabled = false;
     note.textContent = "The app is installed on this device.";
+    if (headBtn) { headBtn.querySelector("span").textContent = "Open app"; headBtn.setAttribute("aria-label", "Open the app"); }
+    if (navItem) navItem.querySelector("span").textContent = "Open the app";
+    if (stripGo) stripGo.textContent = "Open";
   }
   function installSteps() {
     if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
@@ -1313,7 +1363,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }
     return "Open Sushanta Paul from your Start menu, Dock or app list, or click Open in app at the right end of the address bar.";
   }
-  // Keep the event for the button, but never call preventDefault(): that hides the browser's own install bar and icon.
+  // Keep the event for the buttons, but never call preventDefault(): that hides the browser's own install bar and icon.
   window.addEventListener("beforeinstallprompt", function (e) { prompt = e; });
   window.addEventListener("appinstalled", function () {
     prompt = null;
@@ -1329,23 +1379,32 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       setOpen(hasApk ? "apk" : "web");
     }).catch(function () {});
   }
-  btn.addEventListener("click", function () {
+  function act(fromBox) {
     if (mode === "apk") {
       location.href = "intent://sushantapaul.me/?source=pwa#Intent;scheme=https;package=me.sushantapaul.app;S.browser_fallback_url=" + encodeURIComponent(START) + ";end";
       return;
     }
-    if (mode === "web") { show(openSteps()); return; }
+    var say = fromBox ? show : showAtBox;
+    if (mode === "web") { say(openSteps()); return; }
     if (prompt) {
       var p = prompt, r;
       prompt = null;
-      try { r = p.prompt(); } catch (err) { show(installSteps()); return; }
+      try { r = p.prompt(); } catch (err) { say(installSteps()); return; }
       Promise.resolve(r)
         .then(function () { return p.userChoice; })
-        .then(function (c) { if (c && c.outcome !== "accepted") show(installSteps()); })
-        .catch(function () { show(installSteps()); });
+        .then(function (c) { if (c && c.outcome !== "accepted") say(installSteps()); })
+        .catch(function () { say(installSteps()); });
       return;
     }
-    show(installSteps());
+    say(installSteps());
+  }
+  btn.addEventListener("click", function () { act(true); });
+  if (headBtn) headBtn.addEventListener("click", function () { act(false); });
+  if (navItem) navItem.addEventListener("click", function (e) { e.preventDefault(); act(false); });
+  if (stripGo) stripGo.addEventListener("click", function () { act(false); });
+  if (stripX) stripX.addEventListener("click", function () {
+    strip.hidden = true;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
   });
 })();
 </script>
