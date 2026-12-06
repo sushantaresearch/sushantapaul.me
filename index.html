@@ -139,7 +139,11 @@ nav.main .nav-app { display: none; }
   background: radial-gradient(55% 70% at 88% 8%, rgba(242, 176, 76, 0.16), transparent 62%), radial-gradient(70% 90% at 0% 100%, rgba(98, 196, 172, 0.13), transparent 62%), var(--hero-bg); }
 .hero > * { position: relative; z-index: 1; }
 .hero::after { content: ""; position: absolute; z-index: 0; right: -110px; bottom: -150px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(244, 242, 234, 0.09); pointer-events: none; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 15px; letter-spacing: 0; color: var(--accent-ink); margin: 0 0 18px; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 15px; letter-spacing: 0; color: var(--accent-ink); margin: 0 0 18px; font-weight: 500; padding: 6px 14px; border-radius: 20px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.eyebrow .eb { display: block; overflow: hidden; min-width: 0; }
+.eyebrow .eb-in { display: block; margin-left: -1.1em; text-wrap: balance; }
+.eyebrow .eb-in > span { display: inline-block; white-space: nowrap; }
+.eyebrow .eb-in > span::before { content: "·"; content: "·" / ""; display: inline-block; width: 1.1em; text-align: center; opacity: 0.75; }
 h1 { font-weight: 400; font-size: clamp(3.2rem, 6.4vw, 5.3rem); line-height: 1; letter-spacing: -0.028em; margin: 0 0 8px; }
 .bn { font-family: "Noto Serif Bengali", "Kalpurush", "SolaimanLipi", "Nirmala UI", serif; font-size: 1.2rem; color: var(--hero-mute); margin: 0 0 26px; }
 .quote { font-style: italic; font-weight: 300; font-size: clamp(1.4rem, 3vw, 1.95rem); line-height: 1.34; margin: 0 0 18px; max-width: 23em; text-wrap: balance; }
@@ -439,7 +443,7 @@ footer a:hover { color: var(--accent); }
   .filterbar .status { white-space: nowrap; }
   /* hero */
   .hero { border-radius: 26px; padding: 24px 20px 28px; margin-top: 6px; }
-  .eyebrow { font-size: 13.5px; padding: 5px 12px; border-radius: 16px; text-wrap: balance; }
+  .eyebrow { font-size: 13.5px; padding: 5px 12px; border-radius: 16px; }
   h1 { font-size: 3.2rem; }
   .bn { margin-bottom: 16px; }
   .quote { font-size: 1.3rem; }
@@ -693,7 +697,7 @@ footer a:hover { color: var(--accent); }
 
   <div class="hero">
     <div>
-      <p class="eyebrow">Administrator · Facilitator · Researcher · Writer · Speaker</p>
+      <p class="eyebrow"><span class="eb"><span class="eb-in"><span>Administrator</span><span>Manager</span><span>Facilitator</span><span>Researcher</span><span>Writer</span><span>Speaker</span></span></span></p>
       <h1>Sushanta Paul</h1>
       <p class="bn" lang="bn">সুশান্ত পাল</p>
       <p class="quote">Most work on algorithmic risk scoring is written from outside the agencies that deploy it. <em>Mine is not.</em></p>
@@ -1333,6 +1337,23 @@ footer a:hover { color: var(--accent); }
 })();
 </script>
 
+<script>
+(function () {
+  // Top line: make its rounded box hug the words when they wrap onto two lines
+  var eb = document.querySelector(".eyebrow .eb");
+  if (!eb) return;
+  function fit() {
+    eb.style.width = "";
+    var items = eb.firstElementChild.children, left = eb.getBoundingClientRect().left, max = 0;
+    for (var i = 0; i < items.length; i++) max = Math.max(max, items[i].getBoundingClientRect().right - left);
+    if (max > 0) eb.style.width = Math.ceil(max + 1) + "px";
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
