@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://sushantapaul.me/</loc><lastmod>2026-12-06</lastmod><image:image><image:loc>https://sushantapaul.me/photo.jpg</image:loc></image:image></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://sushantapaul.me/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sushantapaul.me/"/><xhtml:link rel="alternate" hreflang="bn" href="https://sushantapaul.me/bn/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sushantapaul.me/"/><image:image><image:loc>https://sushantapaul.me/photo.jpg</image:loc></image:image></url>
+  <url><loc>https://sushantapaul.me/bn/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sushantapaul.me/"/><xhtml:link rel="alternate" hreflang="bn" href="https://sushantapaul.me/bn/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sushantapaul.me/"/></url>
+  <url><loc>https://sushantapaul.me/papers/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://sushantapaul.me/career/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://sushantapaul.me/talks/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://sushantapaul.me/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
