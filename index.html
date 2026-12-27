@@ -202,7 +202,7 @@ html[lang="bn"] body { line-height: 1.75; }
 .portrait .chip b { display: block; margin-bottom: 2px; font-family: var(--serif); font-size: 30px; line-height: 1.05; font-weight: 500; color: var(--sun); }
 
 /* stats */
-.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); list-style: none; margin: 48px 0 0; padding: 0; }
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); list-style: none; margin: 48px 0 0; padding: 0; }
 .stats li { border-top: 1px solid var(--fg); padding: 14px 0 0; display: flex; flex-direction: column; gap: 2px; }
 .stats li::before { content: none; }
 .stats .n { font-weight: 400; font-size: clamp(2.6rem, 5.8vw, 3.8rem); line-height: 1.05; color: var(--fg); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
@@ -233,6 +233,7 @@ html[lang="bn"] body { line-height: 1.75; }
 .stats li:nth-child(3) { --c: var(--t-gov-ink); }
 .stats li:nth-child(4) { --c: var(--t-dat-ink); }
 .stats li:nth-child(5) { --c: var(--accent-ink); }
+.stats li:nth-child(6) { --c: var(--t-aml-ink); }
 
 /* sections */
 section { margin-top: clamp(80px, 11vw, 136px); }
@@ -763,6 +764,7 @@ footer a:hover { color: var(--accent); }
 
   <ul class="stats" aria-label="At a glance">
     <li><span class="n">7</span><span class="l">journal articles published, 4 in Scimago Q1</span></li>
+    <li><span class="n">8</span><span class="l">conference papers presented</span></li>
     <li><span class="n">5</span><span class="l">more papers accepted</span></li>
     <li><span class="n">19</span><span class="l">peer reviews in 2026</span></li>
     <li><span class="n">50+</span><span class="l">open data and code archives</span></li>
